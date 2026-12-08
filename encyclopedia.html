@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+
+<html class="w-full h-full overflow-hidden" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>邯郸非遗 · 非遗百科</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.js"></script>
+<style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .serif {
+      font-family: "Songti SC", "Noto Serif SC", "STSong", Georgia, "Times New Roman", serif;
+    }
+  </style>
+</head>
+<body class="w-full h-full m-0 overflow-hidden flex items-center justify-center bg-[#DCE8DE]">
+<div class="w-full h-full max-w-[393px] max-h-[852px] bg-[#F8FAF4] flex flex-col overflow-hidden relative shadow-[0_24px_60px_rgba(34,58,48,0.18)]">
+<main class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden">
+<header class="px-5 pt-5">
+<div class="flex items-center justify-between">
+<div>
+<p class="text-[9px] tracking-[0.3em] text-[#A2B1AA]">ENCYCLOPEDIA</p>
+<h1 class="serif text-[24px] font-semibold text-[#22332E] mt-1.5">非遗百科</h1>
+</div>
+<a class="w-10 h-10 rounded-full bg-white border border-[#E6EFE6] flex items-center justify-center" href="home.html">
+<iconify-icon class="text-[18px] text-[#4A5F58]" icon="ph:magnifying-glass"></iconify-icon>
+</a>
+</div>
+<p class="text-[11px] text-[#8B9A93] mt-2 leading-relaxed">八项邯郸本土非遗，按名录级别慢慢逛。点开任意一项，看它的起源、工艺与代表作品。</p>
+</header>
+<!-- 名录概览 -->
+<div class="mx-5 mt-4 rounded-[20px] bg-white border border-[#EDF3EC] px-4 py-3 flex items-center justify-between">
+<div class="text-center flex-1">
+<p class="serif text-[19px] text-[#2A6A5C] font-semibold leading-none">8</p>
+<p class="text-[9px] text-[#9AA9A2] mt-1.5">非遗项目</p>
+</div>
+<span class="w-px h-7 bg-[#EDF3EC]"></span>
+<div class="text-center flex-1">
+<p class="serif text-[19px] text-[#2A6A5C] font-semibold leading-none">5</p>
+<p class="text-[9px] text-[#9AA9A2] mt-1.5">国家级</p>
+</div>
+<span class="w-px h-7 bg-[#EDF3EC]"></span>
+<div class="text-center flex-1">
+<p class="serif text-[19px] text-[#9A6A3C] font-semibold leading-none">3</p>
+<p class="text-[9px] text-[#9AA9A2] mt-1.5">市级</p>
+</div>
+<span class="w-px h-7 bg-[#EDF3EC]"></span>
+<div class="text-center flex-1">
+<p class="serif text-[19px] text-[#2A6A5C] font-semibold leading-none">7</p>
+<p class="text-[9px] text-[#9AA9A2] mt-1.5">涉及县区</p>
+</div>
+</div>
+<!-- 级别切换 -->
+<div class="px-5 mt-5 flex items-center gap-2">
+<div class="flex-1 flex items-center gap-1 bg-[#EDF3EC] rounded-full p-1">
+<button class="level-tab flex-1 py-1.5 rounded-full text-[12px] bg-white text-[#2A6A5C] font-medium shadow-[0_2px_8px_rgba(42,106,92,0.12)]" data-filter="all">全部 8</button>
+<button class="level-tab flex-1 py-1.5 rounded-full text-[12px] text-[#7C8B84]" data-filter="national">国家级 5</button>
+<button class="level-tab flex-1 py-1.5 rounded-full text-[12px] text-[#7C8B84]" data-filter="city">市级 3</button>
+</div>
+</div>
+<p class="px-5 mt-3 text-[10px] text-[#A9B6B0]" id="resultTip">共 8 项，按国家级、市级顺序排列</p>
+<!-- 项目网格 -->
+<div class="px-5 mt-3 grid grid-cols-2 gap-3" id="projectGrid">
+<a class="project-card flex flex-col bg-white rounded-[22px] border border-[#EDF3EC] overflow-hidden" data-level="national" href="project-detail.html?id=cizhou">
+<div class="relative h-[112px] bg-[#E7EFE4] overflow-hidden">
+<img alt="Cizhou kiln white-ground black-flower ceramic vase" class="absolute inset-0 w-full h-full object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-11-24/4be36a60d40940bd84168ebadd3b96c7.jpg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#1F3B33]/50 to-transparent"></div>
+<span class="absolute top-2 left-2 px-1.5 py-0.5 rounded-full bg-white/85 text-[9px] text-[#2A6A5C]">国家级</span>
+<iconify-icon class="absolute -right-1 -bottom-1 text-[46px] text-white/25" icon="ph:jar"></iconify-icon>
+</div>
+<div class="p-3 flex-1">
+<p class="serif text-[14px] font-semibold text-[#22332E]">磁州窑烧制技艺</p>
+<p class="text-[9px] text-[#9AA9A2] mt-1 flex items-center gap-1"><iconify-icon class="text-[10px]" icon="ph:map-pin"></iconify-icon>峰峰矿区 · 磁县</p>
+<p class="text-[10px] text-[#7C8B84] leading-[1.6] mt-1.5">白地黑花，中国北方民窑的典范</p>
+</div>
+</a>
+<a class="project-card flex flex-col bg-white rounded-[22px] border border-[#EDF3EC] overflow-hidden" data-level="national" href="project-detail.html?id=taiji">
+<div class="relative h-[112px] bg-[#E9EEE3] overflow-hidden">
+<img alt="Taiji master in white practice clothes at Guangfu ancient city" class="absolute inset-0 w-full h-full object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-11-24/6464b86bd39846c3aac4312dd609e94c.jpg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#1F3B33]/50 to-transparent"></div>
+<span class="absolute top-2 left-2 px-1.5 py-0.5 rounded-full bg-white/85 text-[9px] text-[#2A6A5C]">国家级</span>
+<iconify-icon class="absolute -right-1 -bottom-1 text-[46px] text-white/25" icon="ph:yin-yang"></iconify-icon>
+</div>
+<div class="p-3 flex-1">
+<p class="serif text-[14px] font-semibold text-[#22332E]">永年杨氏太极拳</p>
+<p class="text-[9px] text-[#9AA9A2] mt-1 flex items-center gap-1"><iconify-icon class="text-[10px]" icon="ph:map-pin"></iconify-icon>永年区 · 广府古城</p>
+<p class="text-[10px] text-[#7C8B84] leading-[1.6] mt-1.5">舒展大方，绵里藏针的哲拳</p>
+</div>
+</a>
+<a class="project-card flex flex-col bg-white rounded-[22px] border border-[#EDF3EC] overflow-hidden" data-level="national" href="project-detail.html?id=piying">
+<div class="relative h-[112px] bg-[#EFE7DA] overflow-hidden">
+<img alt="Carved donkey-hide shadow puppet figure backlit on screen" class="absolute inset-0 w-full h-full object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-11-24/613c89c761bc4b7fbd25c7a4efa6e3a6.jpg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#3A2A1C]/55 to-transparent"></div>
+<span class="absolute top-2 left-2 px-1.5 py-0.5 rounded-full bg-white/85 text-[9px] text-[#2A6A5C]">国家级</span>
+<iconify-icon class="absolute -right-1 -bottom-1 text-[46px] text-white/25" icon="ph:film-strip"></iconify-icon>
+</div>
+<div class="p-3 flex-1">
+<p class="serif text-[14px] font-semibold text-[#22332E]">冀南皮影戏</p>
+<p class="text-[9px] text-[#9AA9A2] mt-1 flex items-center gap-1"><iconify-icon class="text-[10px]" icon="ph:map-pin"></iconify-icon>肥乡 · 成安 · 磁县</p>
+<p class="text-[10px] text-[#7C8B84] leading-[1.6] mt-1.5">一盏灯、一块布，唱尽人间</p>
+</div>
+</a>
+<a class="project-card flex flex-col bg-white rounded-[22px] border border-[#EDF3EC] overflow-hidden" data-level="national" href="project-detail.html?id=pingdiao">
+<div class="relative h-[112px] bg-[#EDE9DC] overflow-hidden">
+<img alt="Pingdiao opera performer in ornate costume on stage" class="absolute inset-0 w-full h-full object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-11-24/2c19e78c2df649e394922aee8dd3a04c.jpg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#3A3320]/55 to-transparent"></div>
+<span class="absolute top-2 left-2 px-1.5 py-0.5 rounded-full bg-white/85 text-[9px] text-[#2A6A5C]">国家级</span>
+<iconify-icon class="absolute -right-1 -bottom-1 text-[46px] text-white/25" icon="ph:music-notes"></iconify-icon>
+</div>
+<div class="p-3 flex-1">
+<p class="serif text-[14px] font-semibold text-[#22332E]">武安平调落子</p>
+<p class="text-[9px] text-[#9AA9A2] mt-1 flex items-center gap-1"><iconify-icon class="text-[10px]" icon="ph:map-pin"></iconify-icon>武安市</p>
+<p class="text-[10px] text-[#7C8B84] leading-[1.6] mt-1.5">平调高亢激越，落子诙谐轻快</p>
+</div>
+</a>
+<a class="project-card flex flex-col bg-white rounded-[22px] border border-[#EDF3EC] overflow-hidden" data-level="national" href="project-detail.html?id=nvwa">
+<div class="relative h-[112px] bg-[#E9E6D8] overflow-hidden">
+<img alt="Nvwa Palace pavilion on Zhonghuang mountain in She county" class="absolute inset-0 w-full h-full object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-11-24/763924f62b2e4ac2a0f161f34fd918e2.jpg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#2E3527]/55 to-transparent"></div>
+<span class="absolute top-2 left-2 px-1.5 py-0.5 rounded-full bg-white/85 text-[9px] text-[#2A6A5C]">国家级</span>
+<iconify-icon class="absolute -right-1 -bottom-1 text-[46px] text-white/25" icon="ph:hands-praying"></iconify-icon>
+</div>
+<div class="p-3 flex-1">
+<p class="serif text-[14px] font-semibold text-[#22332E]">女娲祭典</p>
+<p class="text-[9px] text-[#9AA9A2] mt-1 flex items-center gap-1"><iconify-icon class="text-[10px]" icon="ph:map-pin"></iconify-icon>涉县 · 娲皇宫</p>
+<p class="text-[10px] text-[#7C8B84] leading-[1.6] mt-1.5">三月十五，赴一场华夏古礼</p>
+</div>
+</a>
+<a class="project-card flex flex-col bg-white rounded-[22px] border border-[#EDF3EC] overflow-hidden" data-level="city" href="project-detail.html?id=jianzhi">
+<div class="relative h-[112px] bg-[#F3E7DA] overflow-hidden">
+<img alt="Red paper cutting of Congtai terrace landscape" class="absolute inset-0 w-full h-full object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-11-24/c7c873b9fec049159265e27870255a32.jpg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#4A3323]/45 to-transparent"></div>
+<span class="absolute top-2 left-2 px-1.5 py-0.5 rounded-full bg-white/85 text-[9px] text-[#9A6A3C]">市级</span>
+<iconify-icon class="absolute -right-1 -bottom-1 text-[46px] text-white/30" icon="ph:scissors"></iconify-icon>
+</div>
+<div class="p-3 flex-1">
+<p class="serif text-[14px] font-semibold text-[#22332E]">邯郸剪纸</p>
+<p class="text-[9px] text-[#9AA9A2] mt-1 flex items-center gap-1"><iconify-icon class="text-[10px]" icon="ph:map-pin"></iconify-icon>丛台区</p>
+<p class="text-[10px] text-[#7C8B84] leading-[1.6] mt-1.5">一剪生花，窗棂上的赵都风景</p>
+</div>
+</a>
+<a class="project-card flex flex-col bg-white rounded-[22px] border border-[#EDF3EC] overflow-hidden" data-level="city" href="project-detail.html?id=caibu">
+<div class="relative h-[112px] bg-[#EFE9DD] overflow-hidden">
+<img alt="Colorful cloth-wrapped decorative pavilion frame" class="absolute inset-0 w-full h-full object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-11-24/d2733a9b3c04478ea05a52c27705a651.jpg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#3C3222]/45 to-transparent"></div>
+<span class="absolute top-2 left-2 px-1.5 py-0.5 rounded-full bg-white/85 text-[9px] text-[#9A6A3C]">市级</span>
+<iconify-icon class="absolute -right-1 -bottom-1 text-[46px] text-white/30" icon="ph:sparkle"></iconify-icon>
+</div>
+<div class="p-3 flex-1">
+<p class="serif text-[14px] font-semibold text-[#22332E]">彩布拧台</p>
+<p class="text-[9px] text-[#9AA9A2] mt-1 flex items-center gap-1"><iconify-icon class="text-[10px]" icon="ph:map-pin"></iconify-icon>丛台区</p>
+<p class="text-[10px] text-[#7C8B84] leading-[1.6] mt-1.5">不用一钉，彩布拧出楼阁亭台</p>
+</div>
+</a>
+<a class="project-card flex flex-col bg-white rounded-[22px] border border-[#EDF3EC] overflow-hidden" data-level="city" href="project-detail.html?id=taihuazhuo">
+<div class="relative h-[112px] bg-[#F1E4E0] overflow-hidden">
+<img alt="Decorated flower table carried by eight performers in a lantern parade" class="absolute inset-0 w-full h-full object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-11-24/9c085044f78b4420a4279b00b4e7fc2d.jpg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#4A2C26]/45 to-transparent"></div>
+<span class="absolute top-2 left-2 px-1.5 py-0.5 rounded-full bg-white/85 text-[9px] text-[#9A6A3C]">市级</span>
+<iconify-icon class="absolute -right-1 -bottom-1 text-[46px] text-white/30" icon="ph:confetti"></iconify-icon>
+</div>
+<div class="p-3 flex-1">
+<p class="serif text-[14px] font-semibold text-[#22332E]">永年抬花桌</p>
+<p class="text-[9px] text-[#9AA9A2] mt-1 flex items-center gap-1"><iconify-icon class="text-[10px]" icon="ph:map-pin"></iconify-icon>永年区 · 临洺关</p>
+<p class="text-[10px] text-[#7C8B84] leading-[1.6] mt-1.5">元宵巡游，八人抬起的春天</p>
+</div>
+</a>
+</div>
+<p class="hidden px-5 py-10 text-center text-[11px] text-[#9AA9A2]" id="emptyTip">该级别暂未收录项目</p>
+<!-- 小知识 -->
+<div class="mx-5 mt-5 rounded-[20px] bg-[#F1F6EE] border border-[#E4EEDF] p-4">
+<div class="flex items-center gap-2">
+<iconify-icon class="text-[16px] text-[#3C8B79]" icon="ph:lightbulb"></iconify-icon>
+<p class="text-[12px] font-medium text-[#3D514A]">名录小知识</p>
+</div>
+<p class="text-[10px] text-[#7C8B84] leading-[1.8] mt-2">国家级非遗由国务院公布，市级非遗由邯郸市人民政府公布。同一项目可能同时存在国家级、省级、市级代表性传承人，本页仅展示项目级别，不看传承人级别。</p>
+</div>
+<div class="h-6"></div>
+</main>
+<nav class="shrink-0 bg-white border-t border-[#E8F0E8] px-2 pt-2 pb-3">
+<div class="flex items-end justify-between">
+<a class="flex-1 flex flex-col items-center gap-1 py-0.5" href="home.html">
+<span class="w-10 h-7 rounded-full flex items-center justify-center"><iconify-icon class="text-[20px] text-[#9AA9A2]" icon="ph:house"></iconify-icon></span>
+<span class="text-[10px] text-[#9AA9A2]">首页</span>
+</a>
+<a class="flex-1 flex flex-col items-center gap-1 py-0.5" href="encyclopedia.html">
+<span class="w-10 h-7 rounded-full bg-[#EAF3EE] flex items-center justify-center"><iconify-icon class="text-[20px] text-[#2A6A5C]" icon="ph:book-open-text"></iconify-icon></span>
+<span class="text-[10px] text-[#2A6A5C] font-medium">非遗百科</span>
+</a>
+<a class="flex-1 flex flex-col items-center gap-1 py-0.5" href="inheritors.html">
+<span class="w-10 h-7 rounded-full flex items-center justify-center"><iconify-icon class="text-[20px] text-[#9AA9A2]" icon="ph:users-three"></iconify-icon></span>
+<span class="text-[10px] text-[#9AA9A2]">传承人</span>
+</a>
+<a class="flex-1 flex flex-col items-center gap-1 py-0.5" href="activities.html">
+<span class="w-10 h-7 rounded-full flex items-center justify-center"><iconify-icon class="text-[20px] text-[#9AA9A2]" icon="ph:calendar-dots"></iconify-icon></span>
+<span class="text-[10px] text-[#9AA9A2]">非遗活动</span>
+</a>
+<a class="flex-1 flex flex-col items-center gap-1 py-0.5" href="profile.html">
+<span class="w-10 h-7 rounded-full flex items-center justify-center"><iconify-icon class="text-[20px] text-[#9AA9A2]" icon="ph:user-circle"></iconify-icon></span>
+<span class="text-[10px] text-[#9AA9A2]">我的</span>
+</a>
+</div>
+</nav>
+</div>
+<script>
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.level-tab'));
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.project-card'));
+    var resultTip = document.getElementById('resultTip');
+    var emptyTip = document.getElementById('emptyTip');
+    var labels = { all: '共 8 项，按国家级、市级顺序排列', national: '国家级非遗 5 项，均为 2006 年首批入选', city: '市级非遗 3 项，来自丛台与永年' };
+
+    function filterBy(level) {
+      var hits = 0;
+      cards.forEach(function (card) {
+        var show = level === 'all' || card.dataset.level === level;
+        card.style.display = show ? 'flex' : 'none';
+        if (show) hits += 1;
+      });
+      resultTip.textContent = labels[level];
+      emptyTip.classList.toggle('hidden', hits !== 0);
+    }
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        tabs.forEach(function (t) {
+          t.className = 'level-tab flex-1 py-1.5 rounded-full text-[12px] text-[#7C8B84]';
+        });
+        tab.className = 'level-tab flex-1 py-1.5 rounded-full text-[12px] bg-white text-[#2A6A5C] font-medium shadow-[0_2px_8px_rgba(42,106,92,0.12)]';
+        filterBy(tab.dataset.filter);
+      });
+    });
+  </script>
+</body>
+</html>

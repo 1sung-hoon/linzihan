@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+
+<html class="w-full h-full overflow-hidden" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>非遗项目详情 · 邯郸非遗</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.js"></script>
+<style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .serif {
+      font-family: "Songti SC", "Noto Serif SC", "STSong", Georgia, "Times New Roman", serif;
+    }
+  </style>
+</head>
+<body class="w-full h-full m-0 overflow-hidden flex items-center justify-center bg-[#DCE8DE]">
+<div class="w-full h-full max-w-[393px] max-h-[852px] bg-[#F8FAF4] flex flex-col overflow-hidden relative shadow-[0_24px_60px_rgba(34,58,48,0.18)]">
+<main class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden" id="detailRoot">
+<div class="h-full flex items-center justify-center">
+<p class="text-[11px] text-[#9AA9A2]">正在加载非遗档案…</p>
+</div>
+</main>
+<!-- 底部操作条 -->
+<div class="shrink-0 bg-white border-t border-[#E8F0E8] px-4 py-2.5 flex items-center gap-2">
+<button class="flex flex-col items-center justify-center gap-0.5 w-11 shrink-0" id="favBtn">
+<iconify-icon class="text-[19px] text-[#8B9A93]" icon="ph:heart" id="favIcon"></iconify-icon>
+<span class="text-[9px] text-[#9AA9A2]" id="favText">收藏</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-0.5 w-11 shrink-0" id="shareBtn">
+<iconify-icon class="text-[19px] text-[#8B9A93]" icon="ph:share-network"></iconify-icon>
+<span class="text-[9px] text-[#9AA9A2]">分享</span>
+</button>
+<button class="flex-1 h-11 rounded-full bg-[#2A6A5C] text-white text-[13px] flex items-center justify-center gap-1.5" id="checkBtn">
+<iconify-icon class="text-[16px]" icon="ph:seal-check"></iconify-icon>
+        打卡这个非遗
+      </button>
+</div>
+<!-- 打卡弹层 -->
+<div class="hidden absolute inset-0 z-50 bg-[#22332E]/45 items-center justify-center px-6" id="stampModal">
+<div class="w-full bg-[#FDFBF5] rounded-[26px] p-5 text-center relative overflow-hidden">
+<button class="absolute top-3 right-3 w-8 h-8 rounded-full bg-[#F1F5EE] flex items-center justify-center" id="closeStamp">
+<iconify-icon class="text-[14px] text-[#7C8B84]" icon="ph:x"></iconify-icon>
+</button>
+<div class="mx-auto mt-3 w-24 h-24 rounded-full border-[3px] border-dashed border-[#C97A50]/45 flex items-center justify-center">
+<div class="w-[76px] h-[76px] rounded-full bg-[#C97A50]/10 flex items-center justify-center">
+<iconify-icon class="text-[34px] text-[#C97A50]" icon="ph:jar" id="stampIcon"></iconify-icon>
+</div>
+</div>
+<p class="serif text-[17px] font-semibold text-[#22332E] mt-3">盖下这枚非遗印章</p>
+<p class="text-[10px] text-[#7C8B84] leading-[1.8] mt-1.5 px-3" id="stampText">本周已打卡 3 天，再打卡 1 天可解锁「窑火不熄」限定印章。</p>
+<button class="mt-4 w-full h-11 rounded-full bg-[#C97A50] text-white text-[13px]" id="confirmStamp">确认打卡</button>
+</div>
+</div>
+<div class="hidden absolute bottom-24 left-1/2 -translate-x-1/2 z-[60] px-4 py-2 rounded-full bg-[#22332E]/90 text-white text-[11px] whitespace-nowrap" id="toast"></div>
+</div>
+<script>
+    var PROJECTS = {
+      cizhou: {
+        name: '磁州窑烧制技艺',
+        level: '国家级非遗',
+        year: '2006 年',
+        area: '峰峰矿区 · 磁县',
+        icon: 'ph:jar',
+        alt: 'Cizhou kiln white-ground black-flower ceramic vase',
+        tags: ['白地黑花', '民窑典范', '千年窑火'],
+        lead: '磁州窑在峰峰矿区彭城镇与磁县观台镇一带，窑火从北朝一直烧到今天。它以白地黑花最出名，把民间绘画直接画在瓷器上，是北方最大的民窑体系。',
+        origin: '磁州窑创烧于北朝，隋唐时期形成规模，宋金时进入鼎盛。窑场沿漳河、滏阳河密集分布，瓷土与水运都很便利。宋人记载「南有景德，北有彭城」，说的就是这里。',
+        craft: [
+          { t: '白地黑花', d: '在灰白胎上施一层化妆土，用含铁颜料画出花纹，罩透明釉一次烧成，黑白分明。' },
+          { t: '剔花剔地', d: '在化妆土上刻划纹样，剔去多余部分，露出深浅两层胎色，立体感很强。' },
+          { t: '珍珠地划花', d: '用细管在纹样间隙戳出密集小圆点，再划主体花纹，是最难复原的技法之一。' },
+          { t: '模印与题字', d: '瓷枕、梅瓶常用模印贴花，还把「家国平安」写进器物，带着烟火气。' }
+        ],
+        timeline: [
+          { y: '北朝', d: '漳河沿岸开始烧造青瓷，磁州窑的窑火由此点燃。' },
+          { y: '隋唐', d: '窑场扩展到观台、彭城，白瓷与黑瓷并烧，形成民窑集群。' },
+          { y: '宋金', d: '白地黑花成熟，瓷枕、梅瓶远销各地，进入鼎盛期。' },
+          { y: '元明清', d: '彭城成为北方瓷都，技艺流布华北，民间窑场延续烧造。' },
+          { y: '2006', d: '磁州窑烧制技艺列入首批国家级非物质文化遗产名录。' },
+          { y: '今天', d: '老窑址成为遗址公园，年轻匠人把黑花画进咖啡杯与文创。' }
+        ],
+        works: ['白地黑花缠枝牡丹梅瓶', '珍珠地划花腰圆枕', '黑釉剔花小口罐'],
+        meaning: '磁州窑把诗、书、画搬上日常器物，被称作「民间的百科全书」。它证明美不必属于宫廷，一只盛水的罐子也可以是画布。',
+        inheritor: { id: 'liu-lizhong', name: '刘立忠', role: '国家级代表性传承人', line: '把失传的珍珠地划花重新按回瓷胎' },
+        event: { id: 'cizhou-workshop', name: '磁州窑手作体验日', time: '11 月 29 日 09:30' },
+        next: ['piying', 'jianzhi']
+      },
+      taiji: {
+        name: '永年杨氏太极拳',
+        level: '国家级非遗',
+        year: '2006 年',
+        area: '永年区 · 广府古城',
+        icon: 'ph:yin-yang',
+        alt: 'Taiji practitioners at the ancient city wall of Guangfu',
+        tags: ['舒展大方', '以柔克刚', '85 式'],
+        lead: '杨氏太极拳由永年广府人杨露禅在清道光年间创编，讲究舒展大方、绵里藏针。一套 85 式，慢下来的是动作，练出来的是分寸。',
+        origin: '杨露禅三下陈家沟学拳，回乡后在广府古城授徒。为适应不同体质，他把原有拳架逐步改造，形成架式宽舒、动作柔缓的杨氏太极拳，后经杨班侯、杨健侯、杨澄甫定型并传向全国。',
+        craft: [
+          { t: '舒展大方', d: '架式开阔、动作圆活，不尚拙力，初学者也能跟着走完一套。' },
+          { t: '虚实分明', d: '重心在两腿间缓慢转换，讲究「迈步如猫行，运劲如抽丝」。' },
+          { t: '以柔克刚', d: '以掤、捋、挤、按为核心，借力化力，「彼不动，己不动」。' },
+          { t: '内外兼修', d: '配合腹式呼吸与意念引导，是拳，也是调息养身的方法。' }
+        ],
+        timeline: [
+          { y: '清道光', d: '杨露禅学成返乡，在广府古城开始授拳。' },
+          { y: '清末', d: '杨班侯、杨健侯进京传拳，杨氏太极拳走出永年。' },
+          { y: '20 世纪', d: '杨澄甫定型 85 式，著作广为流传，体系逐渐完备。' },
+          { y: '2006', d: '列入首批国家级非物质文化遗产名录。' },
+          { y: '今天', d: '广府古城每早仍有数百人集体晨练，拳友来自世界各地。' }
+        ],
+        works: ['传统杨氏太极拳 85 式', '杨氏太极剑', '太极推手'],
+        meaning: '太极拳是「移动的哲学」。它把阴阳、虚实、进退变成一套可以每天练习的身体语言，也让广府这座小城有了世界性的问候方式。',
+        inheritor: { id: 'yang-zhenhe', name: '杨振河', role: '国家级代表性传承人', line: '在广府教了四十年拳' },
+        event: { id: 'taiji-morning', name: '广府古城太极晨课', time: '12 月 6 日 06:30' },
+        next: ['liu-lizhong', 'cizhou']
+      },
+      piying: {
+        name: '冀南皮影戏',
+        level: '国家级非遗',
+        year: '2006 年',
+        area: '肥乡 · 成安 · 磁县',
+        icon: 'ph:film-strip',
+        alt: 'Handmade shadow puppet figures backlit on a white screen',
+        tags: ['牛皮刻影', '七字韵白', '滏阳河派'],
+        lead: '冀南皮影戏流传于滏阳河两岸的肥乡、成安、磁县一带。一盏油灯、一块白布、几根竹签，就能演出千军万马。',
+        origin: '皮影戏在清代中叶传入冀南，与当地方言、民歌、庙会结合，形成粗犷质朴的「滏阳河派」。清末民初，冀南一带影班多达数十个，被称作「皮影窝子」。',
+        craft: [
+          { t: '选皮刻影', d: '多选三岁口黄牛皮，刮薄至半透明，描稿后用三十余把刻刀镂空。' },
+          { t: '染色装订', d: '矿物与植物颜料分层晕染，阴干后以线缀连头、身、四肢，活动自如。' },
+          { t: '一人多角', d: '签手一人可操三四个影人，兼顾唱、念、做、打与锣鼓。' },
+          { t: '七字韵白', d: '唱词多为七字句，用邯郸方言土腔，诙谐处随口加白。' }
+        ],
+        timeline: [
+          { y: '清中叶', d: '皮影随庙会传入冀南，出现第一批家传影班。' },
+          { y: '民国', d: '影班兴盛，婚丧嫁娶、庙会祈雨都要请戏。' },
+          { y: '1950s', d: '影班加入县剧团，开始排演现代题材剧目。' },
+          { y: '2006', d: '冀南皮影戏列入首批国家级非物质文化遗产名录。' },
+          { y: '今天', d: '进入 12 所小学的社团课，孩子们学刻影人、学操签。' }
+        ],
+        works: ['《火焰山》', '《穆桂英挂帅》', '《西游记·三打白骨精》'],
+        meaning: '在没有电影的年月，皮影戏是乡村的「电影院」。它把神话、历史与方言揉在一起，是冀南人共同的童年记忆。',
+        inheritor: { id: 'han-yuming', name: '韩玉明', role: '省级代表性传承人', line: '一人操三根签，唱完整本《火焰山》' },
+        event: { id: 'piying-theater', name: '冀南皮影戏周末剧场', time: '12 月 12 日 15:00' },
+        next: ['guo-lanfang', 'pingdiao']
+      },
+      pingdiao: {
+        name: '武安平调落子',
+        level: '国家级非遗',
+        year: '2006 年',
+        area: '武安市',
+        icon: 'ph:music-notes',
+        alt: 'Pingdiao opera performer in ornate stage costume',
+        tags: ['一县两剧', '方言入戏', '高亢激越'],
+        lead: '武安平调落子其实是两个剧种：平调高亢激越，落子诙谐轻快，常同台演出，人称「平调落子一家亲」。',
+        origin: '平调源于清代乾隆年间的武安一带，融合当地民歌、傩戏与梆子腔；落子由民间「莲花落」发展而来。清末民初出现科班，1950 年代成立专业剧团，开始系统整理传统戏。',
+        craft: [
+          { t: '平调之腔', d: '板式丰富，男女同腔不同调，高音区明亮，尾腔常翻高八度。' },
+          { t: '落子之趣', d: '节奏轻快，念白生活化，擅长生活小戏，逗趣而不油滑。' },
+          { t: '方言入戏', d: '武安方言的声调直接写进唱腔，「土」得有味道。' },
+          { t: '一门两剧', d: '同一台演出可先平调后落子，观众一晚听两种味道。' }
+        ],
+        timeline: [
+          { y: '清乾隆', d: '平调在武安民间形成，最初是板凳戏。' },
+          { y: '清末民初', d: '出现职业科班，剧目与行当逐渐完备。' },
+          { y: '1950s', d: '武安县平调落子剧团成立，开始整理传统戏。' },
+          { y: '2006', d: '武安平调落子列入首批国家级非物质文化遗产名录。' },
+          { y: '今天', d: '惠民演出走进乡镇礼堂，青年演员用短视频记录后台。' }
+        ],
+        works: ['《端花》', '《借髢髢》', '《桃花庵》'],
+        meaning: '平调落子是太行山东麓的声音档案。它把方言、风俗、伦理唱成戏，让不识字的人也能听懂忠孝与人间烟火。',
+        inheritor: { id: 'guo-lanfang', name: '郭兰芳', role: '省级代表性传承人', line: '一嗓子里住着平调与落子两个人' },
+        event: { id: 'pingdiao-show', name: '武安平调落子惠民演出', time: '12 月 20 日 19:30' },
+        next: ['piying', 'han-yuming']
+      },
+      nvwa: {
+        name: '女娲祭典',
+        level: '国家级非遗',
+        year: '2006 年',
+        area: '涉县 · 娲皇宫',
+        icon: 'ph:hands-praying',
+        alt: 'Nvwa Palace on Zhonghuang mountain in She county',
+        tags: ['三月十五', '香社摆社', '始祖记忆'],
+        lead: '每年农历三月十五，涉县娲皇宫前，来自晋冀豫的香社排队上山。摆社、上社、跑社，一场延续数百年的民间祭祀。',
+        origin: '娲皇宫位于涉县中皇山，北齐时开凿石窟、镌刻摩崖刻经。民间相传农历三月十五是女娲诞辰，明清时期形成大规模庙会，香社组织延续至今。',
+        craft: [
+          { t: '摆社', d: '各香社在指定区域摆供、挂旗、奏乐，供品多为面食与山果。' },
+          { t: '上社', d: '社首带队登山，沿石阶列队而上，边走边唱祭祀歌谣。' },
+          { t: '跑社', d: '青壮年抬神轿绕场奔跑，鼓乐急促，是庙会的高潮。' },
+          { t: '壁经群', d: '北齐摩崖刻经 13 万余字，被誉为「天下第一壁经群」。' }
+        ],
+        timeline: [
+          { y: '北齐', d: '中皇山开凿石窟，刻经造像，奠定娲皇古迹基础。' },
+          { y: '明清', d: '三月十五庙会成型，晋冀豫香社往来不绝。' },
+          { y: '2006', d: '女娲祭典列入首批国家级非物质文化遗产名录。' },
+          { y: '今天', d: '公祭与民祭并行，庙会期间日均游客数万人次。' }
+        ],
+        works: ['娲皇阁建筑群', '北齐摩崖刻经', '三月十五香社仪轨'],
+        meaning: '女娲祭典是华北最古老的始祖记忆之一。它让人在山水之间重新确认「我们从哪里来」，也让一座山有了集体的体温。',
+        inheritor: null,
+        event: { id: 'nvwa-festival', name: '娲皇宫三月十五庙会', time: '农历三月十五 · 全天' },
+        next: ['caibu', 'taihuazhuo']
+      },
+      jianzhi: {
+        name: '邯郸剪纸',
+        level: '市级非遗',
+        year: '2021 年',
+        area: '丛台区 · 磁县',
+        icon: 'ph:scissors',
+        alt: 'Red paper cutting showing Congtai terrace and local scenery',
+        tags: ['一剪生花', '赵都题材', '窗花'],
+        lead: '一把剪刀、一张红纸，邯郸剪纸把丛台、学步桥、磁州窑都收进方寸之间。它不追求工笔的细，讲究「剪随心走」。',
+        origin: '邯郸剪纸源于明清时期的窗花、鞋样与喜花，丛台、磁县一带最为集中。20 世纪后，艺人把本地风景与典故入剪，逐渐形成「赵都题材」的地方风格。',
+        craft: [
+          { t: '一剪到底', d: '少打草稿，折纸后连续运剪，讲究线条不断、气脉相通。' },
+          { t: '阴阳并用', d: '阳刻留线、阴刻留面，同一幅作品里两种语言交替。' },
+          { t: '点染上色', d: '剪好后用品色点染，红、黄、绿层层晕开，像窗上的小画。' },
+          { t: '题材在地', d: '丛台、回车巷、黄粱梦、磁州窑，都是常剪的本地符号。' }
+        ],
+        timeline: [
+          { y: '明清', d: '窗花、喜花在民间流行，多为家传图样。' },
+          { y: '1980s', d: '文化馆组织剪纸创作班，开始有主题创作。' },
+          { y: '2021', d: '邯郸剪纸列入市级非物质文化遗产名录。' },
+          { y: '今天', d: '剪纸进社区、进校园，也出现在年轻品牌的包装上。' }
+        ],
+        works: ['《赵都胜景》', '《丛台春晓》', '《磁州窑火》'],
+        meaning: '剪纸是最日常的艺术：一张红纸贴在窗上，年味就来了。它把地方风景变成可以带走的图案，也把祝福变成看得见的形状。',
+        inheritor: { id: 'zhang-xiulan', name: '张秀兰', role: '市级代表性传承人', line: '把丛台与磁州窑都剪进一张红纸' },
+        event: { id: 'jianzhi-newyear', name: '剪纸迎新春工作坊', time: '1 月 16 日 14:00' },
+        next: ['caibu', 'cizhou']
+      },
+      caibu: {
+        name: '彩布拧台',
+        level: '市级非遗',
+        year: '2020 年',
+        area: '丛台区',
+        icon: 'ph:sparkle',
+        alt: 'Colorful cloth twisted around a wooden pavilion frame',
+        tags: ['不用一钉', '彩布成楼', '节庆扎彩'],
+        lead: '彩布拧台是丛台一带的节庆绝活：用木杆搭架，再把彩色布条一层层缠、拧、扎，最后出现一座不用一根钉子的「布楼阁」。',
+        origin: '清末民初，邯郸一带庙会与商会庆典盛行，扎彩艺人用彩布装饰临时戏台，逐渐发展出独立的「拧台」技艺。20 世纪 80 年代后，老艺人重新整理图样与扎法。',
+        craft: [
+          { t: '立架', d: '以杉木杆搭出楼阁骨架，横竖咬合，全靠绳结与榫位。' },
+          { t: '缠布', d: '彩布先浸浆定型，再按纹理缠绕，颜色分区，远看如彩绘。' },
+          { t: '拧花', d: '布条两股反拧成绳，盘出花瓣、回纹、云头等纹样。' },
+          { t: '成台', d: '台成后可容人登临表演，节庆后拆布收架，来年再扎。' }
+        ],
+        timeline: [
+          { y: '清末', d: '扎彩艺人在庙会戏台上使用彩布装饰。' },
+          { y: '1980s', d: '老艺人恢复「拧台」完整工序，重现六米彩楼。' },
+          { y: '2020', d: '彩布拧台列入市级非物质文化遗产名录。' },
+          { y: '今天', d: '在丛台区民俗展演中亮相，也做成小型文创摆件。' }
+        ],
+        works: ['彩布《娲皇阁》', '彩布《丛台》', '节庆彩牌楼'],
+        meaning: '彩布拧台是「临时建筑」的智慧：节庆来临时搭起，散去时收走，不占一寸土地，却把一座城的喜气撑到半空。',
+        inheritor: { id: 'li-helin', name: '李河林', role: '市级代表性传承人', line: '不用一根钉子，六米彩楼靠布与木咬合' },
+        event: null,
+        next: ['taihuazhuo', 'jianzhi']
+      },
+      taihuazhuo: {
+        name: '永年抬花桌',
+        level: '市级非遗',
+        year: '2017 年',
+        area: '永年区 · 临洺关',
+        icon: 'ph:confetti',
+        alt: 'Decorated flower table carried by eight performers in a lantern parade',
+        tags: ['元宵巡游', '八人一班', '绢花扎制'],
+        lead: '正月十五，永年临洺关的街上会抬起一张张花桌。八个人一组，鼓乐在前，花桌在后，桌上是绢花扎成的戏文与吉祥话。',
+        origin: '抬花桌始于明末清初，最初是商户为祈求生意兴隆而在元宵抬供。清末形成「花桌会」，各街道竞相扎制，抬桌巡游至今。',
+        craft: [
+          { t: '扎架', d: '木桌四角立柱，扎出亭台、牌楼、戏文场景，最高可达两米。' },
+          { t: '饰花', d: '以绢花、纸花、彩绸装点，配以灯珠，夜间巡游通明。' },
+          { t: '抬行', d: '八人一班，步伐随鼓点，讲究「桌不晃、花不落」。' },
+          { t: '换班', d: '长街巡游数十人轮换，接班时花桌不停、鼓乐不断。' }
+        ],
+        timeline: [
+          { y: '明末清初', d: '元宵抬供祈福，逐渐演变为花桌巡游。' },
+          { y: '清末', d: '临洺关形成花桌会，各街竞艺。' },
+          { y: '2017', d: '永年抬花桌列入市级非物质文化遗产名录。' },
+          { y: '今天', d: '每年元宵仍有数十张花桌绕城巡游，年轻人组队参与。' }
+        ],
+        works: ['花桌《五谷丰登》', '花桌《二龙戏珠》', '花桌《穆桂英挂帅》'],
+        meaning: '抬花桌是「抬起来的热闹」。它需要街坊协作、需要体力，也需要一年的准备，是元宵节里最能凝聚一条街的仪式。',
+        inheritor: null,
+        event: null,
+        next: ['nvwa', 'caibu']
+      }
+    };
+
+    var root = document.getElementById('detailRoot');
+    var favBtn = document.getElementById('favBtn');
+    var favIcon = document.getElementById('favIcon');
+    var favText = document.getElementById('favText');
+    var checkBtn = document.getElementById('checkBtn');
+    var stampModal = document.getElementById('stampModal');
+    var stampIcon = document.getElementById('stampIcon');
+    var stampText = document.getElementById('stampText');
+    var toast = document.getElementById('toast');
+    var toastTimer = null;
+    var checked = false;
+    var liked = false;
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toast.classList.add('hidden'); }, 1900);
+    }
+
+    function getParam(name) {
+      var result = new URLSearchParams(window.location.search).get(name);
+      return result || '';
+    }
+
+    function renderProject(id) {
+      var p = PROJECTS[id] || PROJECTS.cizhou;
+      document.title = p.name + ' · 邯郸非遗';
+      stampIcon.setAttribute('icon', p.icon);
+      checked = false;
+      checkBtn.innerHTML = '<iconify-icon icon="ph:seal-check" class="text-[16px]"></iconify-icon>打卡这个非遗';
+      checkBtn.className = 'flex-1 h-11 rounded-full bg-[#2A6A5C] text-white text-[13px] flex items-center justify-center gap-1.5';
+
+      var tags = p.tags.map(function (t) {
+        return '<span class="px-2 py-0.5 rounded-full bg-white/20 text-[10px] text-white">' + t + '</span>';
+      }).join('');
+
+      var craft = p.craft.map(function (c, i) {
+        return '<div class="flex gap-3 rounded-2xl border border-[#EDF3EC] bg-white p-3.5">' +
+          '<span class="serif text-[15px] text-[#3C8B79] w-6 shrink-0">0' + (i + 1) + '</span>' +
+          '<div><p class="text-[12.5px] font-medium text-[#22332E]">' + c.t + '</p>' +
+          '<p class="text-[10.5px] text-[#7C8B84] leading-[1.75] mt-1">' + c.d + '</p></div></div>';
+      }).join('');
+
+      var timeline = p.timeline.map(function (item) {
+        return '<div class="relative pl-5 pb-4">' +
+          '<span class="absolute left-[3px] top-[7px] w-1.5 h-1.5 rounded-full bg-[#3C8B79]"></span>' +
+          '<span class="absolute left-[5px] top-[18px] bottom-0 w-px bg-[#E2EDE1]"></span>' +
+          '<p class="serif text-[12px] text-[#3C8B79] font-semibold">' + item.y + '</p>' +
+          '<p class="text-[10.5px] text-[#7C8B84] leading-[1.7] mt-1">' + item.d + '</p></div>';
+      }).join('');
+
+      var works = p.works.map(function (w, i) {
+        return '<div class="shrink-0 w-[148px] rounded-2xl border border-[#EDF3EC] bg-white overflow-hidden">' +
+          '<div class="h-[72px] bg-gradient-to-br from-[#EAF3EE] to-[#F6EEDD] flex items-center justify-center">' +
+          '<iconify-icon icon="' + p.icon + '" class="text-[30px] text-[#3C8B79]/45"></iconify-icon></div>' +
+          '<div class="p-2.5"><p class="text-[11px] text-[#22332E] leading-snug">' + w + '</p>' +
+          '<p class="text-[9px] text-[#A9B6B0] mt-1">代表作品 0' + (i + 1) + '</p></div></div>';
+      }).join('');
+
+      var inheritorBlock = p.inheritor
+        ? '<a href="inheritor-detail.html?id=' + p.inheritor.id + '" class="mt-3 flex items-center gap-3 bg-white rounded-[22px] border border-[#EDF3EC] p-3">' +
+          '<div class="w-12 h-12 rounded-2xl bg-[#EAF3EE] flex items-center justify-center"><iconify-icon icon="ph:user-focus" class="text-[22px] text-[#3C8B79]"></iconify-icon></div>' +
+          '<div class="min-w-0 flex-1"><p class="serif text-[14px] font-semibold text-[#22332E]">' + p.inheritor.name + '</p>' +
+          '<p class="text-[10px] text-[#8B9A93] mt-1 line-clamp-1">' + p.inheritor.role + ' · ' + p.inheritor.line + '</p></div>' +
+          '<iconify-icon icon="ph:caret-right" class="text-[13px] text-[#C3CFC8]"></iconify-icon></a>'
+        : '<div class="mt-3 bg-white rounded-[22px] border border-dashed border-[#DCE8DD] p-4">' +
+          '<p class="text-[11px] text-[#7C8B84] leading-relaxed">该项目传承人档案正在采集整理中，欢迎通过意见反馈提供线索。</p>' +
+          '<a href="inheritors.html" class="inline-flex items-center gap-1 mt-2 text-[10px] text-[#2A6A5C]">先看看其他匠人 <iconify-icon icon="ph:caret-right" class="text-[10px]"></iconify-icon></a></div>';
+
+      var eventBlock = p.event
+        ? '<a href="activity-detail.html?id=' + p.event.id + '" class="mt-3 flex items-center gap-3 bg-gradient-to-r from-[#2E6E5E] to-[#4C937F] rounded-[22px] p-3.5">' +
+          '<div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center shrink-0"><iconify-icon icon="ph:calendar-check" class="text-[19px] text-white"></iconify-icon></div>' +
+          '<div class="min-w-0 flex-1"><p class="text-[12.5px] text-white">' + p.event.name + '</p>' +
+          '<p class="text-[9.5px] text-white/70 mt-1">' + p.event.time + ' · 线下体验</p></div>' +
+          '<span class="shrink-0 px-2.5 py-1 rounded-full bg-white/20 text-[9px] text-white">去看看</span></a>'
+        : '<div class="mt-3 bg-white rounded-[22px] border border-[#EDF3EC] p-4">' +
+          '<p class="text-[11px] text-[#7C8B84]">近期暂无该项目的线下场次，可先关注其他活动。</p>' +
+          '<a href="activities.html" class="inline-flex items-center gap-1 mt-2 text-[10px] text-[#2A6A5C]">浏览全部活动 <iconify-icon icon="ph:caret-right" class="text-[10px]"></iconify-icon></a></div>';
+
+      var nextLinks = (p.next || []).map(function (nid) {
+        var item = PROJECTS[nid];
+        if (!item) return '';
+        return '<a href="project-detail.html?id=' + nid + '" class="flex-1 flex items-center gap-2 bg-white rounded-2xl border border-[#EDF3EC] px-3 py-2.5">' +
+          '<iconify-icon icon="' + item.icon + '" class="text-[16px] text-[#3C8B79]"></iconify-icon>' +
+          '<span class="text-[10.5px] text-[#2C3D37] truncate">' + item.name + '</span></a>';
+      }).join('');
+
+      root.innerHTML =
+        '<section class="relative h-[288px] bg-[#2E6E5E] overflow-hidden">' +
+          '<img src="/agent-py/static/source/images/placeholder.svg" alt="' + p.alt + '" class="absolute inset-0 w-full h-full object-cover" />' +
+          '<div class="absolute inset-0 bg-gradient-to-t from-[#17322B] via-[#17322B]/45 to-[#17322B]/10"></div>' +
+          '<div class="absolute top-0 inset-x-0 px-4 pt-4 flex items-center justify-between">' +
+            '<a href="encyclopedia.html" class="w-9 h-9 rounded-full bg-white/20 backdrop-blur flex items-center justify-center"><iconify-icon icon="ph:arrow-left" class="text-[16px] text-white"></iconify-icon></a>' +
+            '<span class="px-2.5 py-1 rounded-full bg-white/20 backdrop-blur text-[9px] text-white">' + p.level + '</span>' +
+          '</div>' +
+          '<div class="absolute inset-x-0 bottom-0 px-5 pb-6">' +
+            '<p class="text-[10px] text-[#CFE4D6] tracking-wider">' + p.area + ' · 入选 ' + p.year + '</p>' +
+            '<h1 class="serif text-[26px] text-white font-semibold mt-1.5">' + p.name + '</h1>' +
+            '<div class="mt-2.5 flex flex-wrap gap-1.5">' + tags + '</div>' +
+          '</div>' +
+        '</section>' +
+
+        '<section class="px-5 -mt-3 relative z-10">' +
+          '<div class="bg-white rounded-[20px] border border-[#EDF3EC] grid grid-cols-3 divide-x divide-[#F1F5EE] py-3 shadow-[0_8px_22px_rgba(42,106,92,0.06)]">' +
+            '<div class="text-center px-1"><p class="text-[9px] text-[#A9B6B0]">名录级别</p><p class="text-[11.5px] text-[#2A6A5C] mt-1">' + p.level + '</p></div>' +
+            '<div class="text-center px-1"><p class="text-[9px] text-[#A9B6B0]">入选年份</p><p class="text-[11.5px] text-[#2C3D37] mt-1">' + p.year + '</p></div>' +
+            '<div class="text-center px-1"><p class="text-[9px] text-[#A9B6B0]">流布区域</p><p class="text-[11.5px] text-[#2C3D37] mt-1 truncate">' + p.area + '</p></div>' +
+          '</div>' +
+        '</section>' +
+
+        '<section class="px-5 mt-5">' +
+          '<p class="serif text-[13.5px] leading-[1.95] text-[#3D514A]">' + p.lead + '</p>' +
+        '</section>' +
+
+        '<section class="px-5 mt-6">' +
+          '<div class="flex items-center gap-2"><span class="w-1 h-3.5 rounded-full bg-[#3C8B79]"></span><h2 class="serif text-[16px] font-semibold text-[#22332E]">起源</h2></div>' +
+          '<p class="text-[11.5px] text-[#6B7C74] leading-[2] mt-2.5">' + p.origin + '</p>' +
+        '</section>' +
+
+        '<section class="px-5 mt-6">' +
+          '<div class="flex items-center gap-2"><span class="w-1 h-3.5 rounded-full bg-[#C97A50]"></span><h2 class="serif text-[16px] font-semibold text-[#22332E]">工艺特点</h2></div>' +
+          '<div class="mt-3 space-y-2.5">' + craft + '</div>' +
+        '</section>' +
+
+        '<section class="px-5 mt-6">' +
+          '<div class="flex items-center gap-2"><span class="w-1 h-3.5 rounded-full bg-[#3C8B79]"></span><h2 class="serif text-[16px] font-semibold text-[#22332E]">发展历程</h2></div>' +
+          '<div class="mt-3 pl-0.5">' + timeline + '</div>' +
+        '</section>' +
+
+        '<section class="mt-6">' +
+          '<div class="px-5 flex items-center gap-2"><span class="w-1 h-3.5 rounded-full bg-[#9A6A3C]"></span><h2 class="serif text-[16px] font-semibold text-[#22332E]">代表作品</h2></div>' +
+          '<div class="mt-3 flex gap-2.5 overflow-x-auto px-5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">' + works + '</div>' +
+        '</section>' +
+
+        '<section class="px-5 mt-6">' +
+          '<div class="rounded-[22px] bg-[#F1F6EE] border border-[#E4EEDF] p-4">' +
+            '<p class="text-[9px] tracking-[0.24em] text-[#A9B6B0]">CULTURAL MEANING</p>' +
+            '<p class="serif text-[13px] leading-[2] text-[#3D514A] mt-2">' + p.meaning + '</p>' +
+            '<p class="text-[9px] text-[#9AA9A2] mt-2">—— 邯郸非遗百科 · ' + p.name + '</p>' +
+          '</div>' +
+        '</section>' +
+
+        '<section class="px-5 mt-6">' +
+          '<div class="flex items-center justify-between"><h2 class="serif text-[16px] font-semibold text-[#22332E]">传承人</h2>' +
+          '<a href="inheritors.html" class="text-[10px] text-[#3C8B79]">全部匠人</a></div>' + inheritorBlock +
+        '</section>' +
+
+        '<section class="px-5 mt-6">' +
+          '<div class="flex items-center justify-between"><h2 class="serif text-[16px] font-semibold text-[#22332E]">线下体验</h2>' +
+          '<a href="activities.html" class="text-[10px] text-[#3C8B79]">全部活动</a></div>' + eventBlock +
+        '</section>' +
+
+        '<section class="px-5 mt-6">' +
+          '<h2 class="serif text-[16px] font-semibold text-[#22332E]">接着逛逛</h2>' +
+          '<div class="mt-3 flex gap-2.5">' + nextLinks + '</div>' +
+        '</section>' +
+
+        '<div class="h-6"></div>';
+    }
+
+    // 收藏
+    favBtn.addEventListener('click', function () {
+      liked = !liked;
+      favIcon.setAttribute('icon', liked ? 'ph:heart-fill' : 'ph:heart');
+      favIcon.className = liked ? 'text-[19px] text-[#C97A50]' : 'text-[19px] text-[#8B9A93]';
+      favText.textContent = liked ? '已收藏' : '收藏';
+      favText.className = liked ? 'text-[9px] text-[#C97A50]' : 'text-[9px] text-[#9AA9A2]';
+      showToast(liked ? '已加入收藏，可在「我的」里找到' : '已取消收藏');
+    });
+
+    document.getElementById('shareBtn').addEventListener('click', function () {
+      showToast('分享卡片已生成，长按可保存');
+    });
+
+    function openStamp() {
+      if (checked) {
+        showToast('今天已经打过卡啦，明天再来');
+        return;
+      }
+      stampModal.classList.remove('hidden');
+      stampModal.classList.add('flex');
+    }
+    function closeStamp() {
+      stampModal.classList.add('hidden');
+      stampModal.classList.remove('flex');
+    }
+
+    checkBtn.addEventListener('click', openStamp);
+    document.getElementById('closeStamp').addEventListener('click', closeStamp);
+    stampModal.addEventListener('click', function (event) {
+      if (event.target === stampModal) closeStamp();
+    });
+
+    document.getElementById('confirmStamp').addEventListener('click', function () {
+      checked = true;
+      closeStamp();
+      checkBtn.innerHTML = '<iconify-icon icon="ph:check-circle" class="text-[16px]"></iconify-icon>今天已打卡';
+      checkBtn.className = 'flex-1 h-11 rounded-full bg-[#EAF3EE] text-[#2A6A5C] text-[13px] flex items-center justify-center gap-1.5';
+      stampText.textContent = '本周打卡 4 天，距离「窑火不熄」限定印章只差 3 天。';
+      showToast('打卡成功，第 4 枚印章已点亮');
+    });
+
+    renderProject(getParam('id'));
+  </script>
+</body>
+</html>

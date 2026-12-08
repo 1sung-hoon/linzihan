@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+
+<html class="w-full h-full overflow-hidden" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>浏览记录 · 邯郸非遗</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.js"></script>
+<style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .serif {
+      font-family: "Songti SC", "Noto Serif SC", "STSong", Georgia, "Times New Roman", serif;
+    }
+  </style>
+</head>
+<body class="w-full h-full m-0 overflow-hidden flex items-center justify-center bg-[#DCE8DE]">
+<div class="w-full h-full max-w-[393px] max-h-[852px] bg-[#F8FAF4] flex flex-col overflow-hidden relative shadow-[0_24px_60px_rgba(34,58,48,0.18)]">
+<header class="shrink-0 bg-[#F8FAF4] px-5 pt-5 pb-3 flex items-center justify-between">
+<a class="w-9 h-9 rounded-full bg-white border border-[#E6EFE6] flex items-center justify-center" href="profile.html">
+<iconify-icon class="text-[16px] text-[#4A5F58]" icon="ph:arrow-left"></iconify-icon>
+</a>
+<p class="serif text-[16px] font-semibold text-[#22332E]">浏览记录</p>
+<button class="text-[11px] text-[#9AA9A2]" id="clearBtn">清空</button>
+</header>
+<main class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden">
+<div class="px-5">
+<div class="rounded-[22px] border border-[#E4EEDF] bg-[#F1F6EE] px-4 py-3 flex items-center gap-2.5">
+<iconify-icon class="text-[16px] text-[#3C8B79]" icon="ph:clock-counter-clockwise"></iconify-icon>
+<p class="text-[10px] text-[#5E7269] leading-relaxed">最近 30 天共 <span class="text-[#2A6A5C]" id="recordCount">7</span> 条记录，仅保存在本机</p>
+</div>
+</div>
+<div id="historyList">
+<section class="px-5 mt-5 record-group">
+<div class="flex items-center gap-2">
+<span class="w-1 h-3 rounded-full bg-[#3C8B79]"></span>
+<p class="text-[11px] text-[#5E7269]">今天</p>
+<span class="text-[9px] text-[#B9C6BF]">11 月 24 日</span>
+</div>
+<div class="mt-2.5 space-y-2.5">
+<a class="record-item flex gap-3 bg-white rounded-[20px] border border-[#EDF3EC] p-2.5" href="project-detail.html?id=cizhou">
+<div class="w-[62px] h-[62px] rounded-xl overflow-hidden bg-[#E7EFE4] shrink-0 relative">
+<img alt="Cizhou kiln vase with black floral pattern" class="absolute inset-0 w-full h-full object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-11-24/422e0275f0144aa88f13509ea116722c.jpg"/>
+</div>
+<div class="min-w-0 flex-1">
+<p class="text-[12.5px] text-[#22332E]">磁州窑烧制技艺</p>
+<p class="text-[9.5px] text-[#9AA9A2] mt-1">非遗项目 · 国家级</p>
+<p class="text-[9px] text-[#B9C6BF] mt-1.5">10:42 浏览</p>
+</div>
+<iconify-icon class="text-[12px] text-[#C3CFC8] self-center" icon="ph:caret-right"></iconify-icon>
+</a>
+<a class="record-item flex gap-3 bg-white rounded-[20px] border border-[#EDF3EC] p-2.5" href="activity-detail.html?id=cizhou-workshop">
+<div class="w-[62px] h-[62px] rounded-xl overflow-hidden bg-[#EAF0E4] shrink-0 relative">
+<img alt="Ceramic cups being painted in a workshop" class="absolute inset-0 w-full h-full object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-11-24/d8f1f075e0eb44f8ba998a8191c5e4a4.jpg"/>
+</div>
+<div class="min-w-0 flex-1">
+<p class="text-[12.5px] text-[#22332E]">磁州窑手作体验日</p>
+<p class="text-[9.5px] text-[#9AA9A2] mt-1">非遗活动 · 11 月 29 日</p>
+<p class="text-[9px] text-[#B9C6BF] mt-1.5">10:36 浏览</p>
+</div>
+<iconify-icon class="text-[12px] text-[#C3CFC8] self-center" icon="ph:caret-right"></iconify-icon>
+</a>
+</div>
+</section>
+<section class="px-5 mt-5 record-group">
+<div class="flex items-center gap-2">
+<span class="w-1 h-3 rounded-full bg-[#C97A50]"></span>
+<p class="text-[11px] text-[#5E7269]">昨天</p>
+<span class="text-[9px] text-[#B9C6BF]">11 月 23 日</span>
+</div>
+<div class="mt-2.5 space-y-2.5">
+<a class="record-item flex gap-3 bg-white rounded-[20px] border border-[#EDF3EC] p-2.5" href="inheritor-detail.html?id=han-yuming">
+<div class="w-[62px] h-[62px] rounded-xl overflow-hidden bg-[#EFE7DA] shrink-0 relative">
+<img alt="Shadow puppeteer holding puppet figures" class="absolute inset-0 w-full h-full object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-11-24/1ee243a102f644279c962607cc82166b.jpg"/>
+</div>
+<div class="min-w-0 flex-1">
+<p class="text-[12.5px] text-[#22332E]">韩玉明 · 冀南皮影戏</p>
+<p class="text-[9.5px] text-[#9AA9A2] mt-1">传承人 · 省级</p>
+<p class="text-[9px] text-[#B9C6BF] mt-1.5">21:08 浏览</p>
+</div>
+<iconify-icon class="text-[12px] text-[#C3CFC8] self-center" icon="ph:caret-right"></iconify-icon>
+</a>
+<a class="record-item flex gap-3 bg-white rounded-[20px] border border-[#EDF3EC] p-2.5" href="project-detail.html?id=piying">
+<div class="w-[62px] h-[62px] rounded-xl overflow-hidden bg-[#EFE7DA] shrink-0 relative">
+<img alt="Shadow puppet silhouettes on a lit screen" class="absolute inset-0 w-full h-full object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-11-24/0b328ad851a0443ca8e0f40f3516f9f8.jpg"/>
+</div>
+<div class="min-w-0 flex-1">
+<p class="text-[12.5px] text-[#22332E]">冀南皮影戏</p>
+<p class="text-[9.5px] text-[#9AA9A2] mt-1">非遗项目 · 国家级</p>
+<p class="text-[9px] text-[#B9C6BF] mt-1.5">21:02 浏览</p>
+</div>
+<iconify-icon class="text-[12px] text-[#C3CFC8] self-center" icon="ph:caret-right"></iconify-icon>
+</a>
+<a class="record-item flex gap-3 bg-white rounded-[20px] border border-[#EDF3EC] p-2.5" href="activity-detail.html?id=piying-theater">
+<div class="w-[62px] h-[62px] rounded-xl overflow-hidden bg-[#EFE7DA] shrink-0 relative">
+<img alt="Small shadow puppet theater stage in a hall" class="absolute inset-0 w-full h-full object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-11-24/5239ee68b5ac45f0a498e4e5302f9aa0.jpg"/>
+</div>
+<div class="min-w-0 flex-1">
+<p class="text-[12.5px] text-[#22332E]">冀南皮影戏周末剧场</p>
+<p class="text-[9.5px] text-[#9AA9A2] mt-1">非遗活动 · 12 月 12 日</p>
+<p class="text-[9px] text-[#B9C6BF] mt-1.5">20:51 浏览</p>
+</div>
+<iconify-icon class="text-[12px] text-[#C3CFC8] self-center" icon="ph:caret-right"></iconify-icon>
+</a>
+</div>
+</section>
+<section class="px-5 mt-5 record-group">
+<div class="flex items-center gap-2">
+<span class="w-1 h-3 rounded-full bg-[#9A6A3C]"></span>
+<p class="text-[11px] text-[#5E7269]">11 月 20 日</p>
+</div>
+<div class="mt-2.5 space-y-2.5">
+<a class="record-item flex gap-3 bg-white rounded-[20px] border border-[#EDF3EC] p-2.5" href="inheritor-detail.html?id=yang-zhenhe">
+<div class="w-[62px] h-[62px] rounded-xl overflow-hidden bg-[#E9EEE3] shrink-0 relative">
+<img alt="Taiji master practicing at the ancient city wall" class="absolute inset-0 w-full h-full object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-11-24/23bbde9c0a6f4b76a3bad3167ab53ed4.jpg"/>
+</div>
+<div class="min-w-0 flex-1">
+<p class="text-[12.5px] text-[#22332E]">杨振河 · 永年杨氏太极拳</p>
+<p class="text-[9.5px] text-[#9AA9A2] mt-1">传承人 · 国家级</p>
+<p class="text-[9px] text-[#B9C6BF] mt-1.5">16:24 浏览</p>
+</div>
+<iconify-icon class="text-[12px] text-[#C3CFC8] self-center" icon="ph:caret-right"></iconify-icon>
+</a>
+<a class="record-item flex gap-3 bg-white rounded-[20px] border border-[#EDF3EC] p-2.5" href="project-detail.html?id=taiji">
+<div class="w-[62px] h-[62px] rounded-xl overflow-hidden bg-[#E9EEE3] shrink-0 relative">
+<img alt="Group taiji practice in a courtyard" class="absolute inset-0 w-full h-full object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-11-24/da02a1d2458b49c9a858efeb671b972c.jpg"/>
+</div>
+<div class="min-w-0 flex-1">
+<p class="text-[12.5px] text-[#22332E]">永年杨氏太极拳</p>
+<p class="text-[9.5px] text-[#9AA9A2] mt-1">非遗项目 · 国家级</p>
+<p class="text-[9px] text-[#B9C6BF] mt-1.5">16:10 浏览</p>
+</div>
+<iconify-icon class="text-[12px] text-[#C3CFC8] self-center" icon="ph:caret-right"></iconify-icon>
+</a>
+</div>
+</section>
+</div>
+<div class="hidden px-5 py-16 text-center" id="emptyState">
+<div class="mx-auto w-16 h-16 rounded-full bg-[#F1F6EE] flex items-center justify-center">
+<iconify-icon class="text-[26px] text-[#B9C6BF]" icon="ph:footprints"></iconify-icon>
+</div>
+<p class="text-[12px] text-[#7C8B84] mt-3">还没有浏览记录</p>
+<p class="text-[10px] text-[#A9B6B0] mt-1">看过的项目、匠人、活动会自动记在这里</p>
+<a class="inline-block mt-3 px-4 py-2 rounded-full bg-[#2A6A5C] text-white text-[11px]" href="home.html">回首页逛逛</a>
+</div>
+<div class="h-6"></div>
+</main>
+<nav class="shrink-0 bg-white border-t border-[#E8F0E8] px-2 pt-2 pb-3">
+<div class="flex items-end justify-between">
+<a class="flex-1 flex flex-col items-center gap-1 py-0.5" href="home.html">
+<span class="w-10 h-7 rounded-full flex items-center justify-center"><iconify-icon class="text-[20px] text-[#9AA9A2]" icon="ph:house"></iconify-icon></span>
+<span class="text-[10px] text-[#9AA9A2]">首页</span>
+</a>
+<a class="flex-1 flex flex-col items-center gap-1 py-0.5" href="encyclopedia.html">
+<span class="w-10 h-7 rounded-full flex items-center justify-center"><iconify-icon class="text-[20px] text-[#9AA9A2]" icon="ph:book-open-text"></iconify-icon></span>
+<span class="text-[10px] text-[#9AA9A2]">非遗百科</span>
+</a>
+<a class="flex-1 flex flex-col items-center gap-1 py-0.5" href="inheritors.html">
+<span class="w-10 h-7 rounded-full flex items-center justify-center"><iconify-icon class="text-[20px] text-[#9AA9A2]" icon="ph:users-three"></iconify-icon></span>
+<span class="text-[10px] text-[#9AA9A2]">传承人</span>
+</a>
+<a class="flex-1 flex flex-col items-center gap-1 py-0.5" href="activities.html">
+<span class="w-10 h-7 rounded-full flex items-center justify-center"><iconify-icon class="text-[20px] text-[#9AA9A2]" icon="ph:calendar-dots"></iconify-icon></span>
+<span class="text-[10px] text-[#9AA9A2]">非遗活动</span>
+</a>
+<a class="flex-1 flex flex-col items-center gap-1 py-0.5" href="profile.html">
+<span class="w-10 h-7 rounded-full bg-[#EAF3EE] flex items-center justify-center"><iconify-icon class="text-[20px] text-[#2A6A5C]" icon="ph:user-circle"></iconify-icon></span>
+<span class="text-[10px] text-[#2A6A5C] font-medium">我的</span>
+</a>
+</div>
+</nav>
+<div class="hidden absolute inset-0 z-50 bg-[#22332E]/45 items-center justify-center px-6" id="confirmModal">
+<div class="w-full bg-white rounded-[24px] p-5 text-center">
+<div class="mx-auto w-12 h-12 rounded-full bg-[#FBF1EC] flex items-center justify-center">
+<iconify-icon class="text-[22px] text-[#C97A50]" icon="ph:trash"></iconify-icon>
+</div>
+<p class="serif text-[16px] font-semibold text-[#22332E] mt-3">清空全部浏览记录？</p>
+<p class="text-[10px] text-[#9AA9A2] mt-1">清空后无法恢复，收藏不受影响</p>
+<div class="flex gap-2.5 mt-4">
+<button class="flex-1 h-10 rounded-full bg-[#F4F8F1] text-[#5E7269] text-[12px]" id="cancelClear">再想想</button>
+<button class="flex-1 h-10 rounded-full bg-[#C97A50] text-white text-[12px]" id="confirmClear">清空</button>
+</div>
+</div>
+</div>
+</div>
+<script>
+    var clearBtn = document.getElementById('clearBtn');
+    var confirmModal = document.getElementById('confirmModal');
+    var listWrap = document.getElementById('historyList');
+    var emptyState = document.getElementById('emptyState');
+    var recordCount = document.getElementById('recordCount');
+
+    function updateState() {
+      var groups = Array.prototype.slice.call(listWrap.querySelectorAll('.record-group'));
+      var remaining = groups.filter(function (g) { return g.querySelectorAll('.record-item').length > 0; });
+      recordCount.textContent = listWrap.querySelectorAll('.record-item').length;
+      emptyState.classList.toggle('hidden', remaining.length !== 0);
+      groups.forEach(function (g) {
+        if (g.querySelectorAll('.record-item').length === 0) g.remove();
+      });
+    }
+
+    clearBtn.addEventListener('click', function () {
+      if (listWrap.querySelectorAll('.record-item').length === 0) return;
+      confirmModal.classList.remove('hidden');
+      confirmModal.classList.add('flex');
+    });
+
+    function closeConfirm() {
+      confirmModal.classList.add('hidden');
+      confirmModal.classList.remove('flex');
+    }
+
+    document.getElementById('cancelClear').addEventListener('click', closeConfirm);
+    confirmModal.addEventListener('click', function (event) {
+      if (event.target === confirmModal) closeConfirm();
+    });
+
+    document.getElementById('confirmClear').addEventListener('click', function () {
+      listWrap.innerHTML = '';
+      closeConfirm();
+      updateState();
+    });
+
+    updateState();
+  </script>
+</body>
+</html>

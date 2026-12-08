@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+
+<html class="w-full h-full overflow-hidden" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>我的收藏 · 邯郸非遗</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.js"></script>
+<style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .serif {
+      font-family: "Songti SC", "Noto Serif SC", "STSong", Georgia, "Times New Roman", serif;
+    }
+  </style>
+</head>
+<body class="w-full h-full m-0 overflow-hidden flex items-center justify-center bg-[#DCE8DE]">
+<div class="w-full h-full max-w-[393px] max-h-[852px] bg-[#F8FAF4] flex flex-col overflow-hidden relative shadow-[0_24px_60px_rgba(34,58,48,0.18)]">
+<header class="shrink-0 bg-[#F8FAF4] px-5 pt-5 pb-3 flex items-center justify-between">
+<a class="w-9 h-9 rounded-full bg-white border border-[#E6EFE6] flex items-center justify-center" href="profile.html">
+<iconify-icon class="text-[16px] text-[#4A5F58]" icon="ph:arrow-left"></iconify-icon>
+</a>
+<p class="serif text-[16px] font-semibold text-[#22332E]">我的收藏</p>
+<a class="w-9 h-9 rounded-full bg-white border border-[#E6EFE6] flex items-center justify-center" href="encyclopedia.html">
+<iconify-icon class="text-[16px] text-[#4A5F58]" icon="ph:plus"></iconify-icon>
+</a>
+</header>
+<main class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden">
+<div class="px-5">
+<div class="rounded-[22px] bg-gradient-to-br from-[#2E6E5E] to-[#5C9C86] p-4 relative overflow-hidden">
+<iconify-icon class="absolute -right-2 -bottom-3 text-[86px] text-white/10" icon="ph:heart-fill"></iconify-icon>
+<p class="text-[10px] text-white/70">已收藏</p>
+<p class="serif text-[24px] text-white font-semibold mt-1"><span id="totalCount">8</span> <span class="text-[12px] font-normal">项</span></p>
+<p class="text-[10px] text-white/75 mt-1">项目、匠人与活动，都在这里攒着</p>
+</div>
+</div>
+<div class="mt-4 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden">
+<button class="fav-tab shrink-0 px-3.5 py-1.5 rounded-full text-[11px] bg-[#2A6A5C] text-white" data-cat="all">全部 <span id="cAll">8</span></button>
+<button class="fav-tab shrink-0 px-3.5 py-1.5 rounded-full text-[11px] bg-white border border-[#E6EFE6] text-[#5E7269]" data-cat="project">项目 <span id="cProject">4</span></button>
+<button class="fav-tab shrink-0 px-3.5 py-1.5 rounded-full text-[11px] bg-white border border-[#E6EFE6] text-[#5E7269]" data-cat="person">传承人 <span id="cPerson">2</span></button>
+<button class="fav-tab shrink-0 px-3.5 py-1.5 rounded-full text-[11px] bg-white border border-[#E6EFE6] text-[#5E7269]" data-cat="event">活动 <span id="cEvent">2</span></button>
+</div>
+<div class="px-5 mt-3 space-y-3" id="favList">
+<div class="fav-item relative bg-white rounded-[22px] border border-[#EDF3EC] p-3" data-cat="project">
+<a class="flex gap-3 items-center" href="project-detail.html?id=cizhou">
+<div class="w-[68px] h-[68px] rounded-2xl overflow-hidden bg-[#E7EFE4] shrink-0 relative">
+<img alt="Cizhou kiln ceramic vase with black floral painting" class="absolute inset-0 w-full h-full object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-11-24/3904c8e69acc4d92934736cec503eec1.jpg"/>
+</div>
+<div class="min-w-0 flex-1 pr-6">
+<div class="flex items-center gap-1.5">
+<span class="px-1.5 py-0.5 rounded bg-[#EAF3EE] text-[9px] text-[#2A6A5C]">项目</span>
+<span class="text-[9px] text-[#A9B6B0]">国家级</span>
+</div>
+<p class="text-[13px] font-medium text-[#22332E] mt-1.5">磁州窑烧制技艺</p>
+<p class="text-[10px] text-[#9AA9A2] mt-1">峰峰矿区 · 白地黑花</p>
+</div>
+</a>
+<button aria-label="取消收藏" class="remove-btn absolute top-3 right-3 w-7 h-7 rounded-full bg-[#FBF1EC] flex items-center justify-center" data-id="f1">
+<iconify-icon class="text-[13px] text-[#C97A50]" icon="ph:heart-fill"></iconify-icon>
+</button>
+</div>
+<div class="fav-item relative bg-white rounded-[22px] border border-[#EDF3EC] p-3" data-cat="project">
+<a class="flex gap-3 items-center" href="project-detail.html?id=taiji">
+<div class="w-[68px] h-[68px] rounded-2xl overflow-hidden bg-[#E9EEE3] shrink-0 relative">
+<img alt="Taiji practitioners at Guangfu ancient city" class="absolute inset-0 w-full h-full object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-11-24/56bb81bafa8c4b8184add69bf633ea06.jpg"/>
+</div>
+<div class="min-w-0 flex-1 pr-6">
+<div class="flex items-center gap-1.5">
+<span class="px-1.5 py-0.5 rounded bg-[#EAF3EE] text-[9px] text-[#2A6A5C]">项目</span>
+<span class="text-[9px] text-[#A9B6B0]">国家级</span>
+</div>
+<p class="text-[13px] font-medium text-[#22332E] mt-1.5">永年杨氏太极拳</p>
+<p class="text-[10px] text-[#9AA9A2] mt-1">永年区 · 广府古城</p>
+</div>
+</a>
+<button aria-label="取消收藏" class="remove-btn absolute top-3 right-3 w-7 h-7 rounded-full bg-[#FBF1EC] flex items-center justify-center" data-id="f2">
+<iconify-icon class="text-[13px] text-[#C97A50]" icon="ph:heart-fill"></iconify-icon>
+</button>
+</div>
+<div class="fav-item relative bg-white rounded-[22px] border border-[#EDF3EC] p-3" data-cat="project">
+<a class="flex gap-3 items-center" href="project-detail.html?id=piying">
+<div class="w-[68px] h-[68px] rounded-2xl overflow-hidden bg-[#EFE7DA] shrink-0 relative">
+<img alt="Backlit shadow puppet figure on a white screen" class="absolute inset-0 w-full h-full object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-11-24/f293ab7982e34da6b2e1bd1cd2971e48.jpg"/>
+</div>
+<div class="min-w-0 flex-1 pr-6">
+<div class="flex items-center gap-1.5">
+<span class="px-1.5 py-0.5 rounded bg-[#EAF3EE] text-[9px] text-[#2A6A5C]">项目</span>
+<span class="text-[9px] text-[#A9B6B0]">国家级</span>
+</div>
+<p class="text-[13px] font-medium text-[#22332E] mt-1.5">冀南皮影戏</p>
+<p class="text-[10px] text-[#9AA9A2] mt-1">肥乡 · 滏阳河派</p>
+</div>
+</a>
+<button aria-label="取消收藏" class="remove-btn absolute top-3 right-3 w-7 h-7 rounded-full bg-[#FBF1EC] flex items-center justify-center" data-id="f3">
+<iconify-icon class="text-[13px] text-[#C97A50]" icon="ph:heart-fill"></iconify-icon>
+</button>
+</div>
+<div class="fav-item relative bg-white rounded-[22px] border border-[#EDF3EC] p-3" data-cat="project">
+<a class="flex gap-3 items-center" href="project-detail.html?id=jianzhi">
+<div class="w-[68px] h-[68px] rounded-2xl overflow-hidden bg-[#F3E7DA] shrink-0 relative">
+<img alt="Red paper cutting of Congtai terrace" class="absolute inset-0 w-full h-full object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-11-24/741475484bbe4ecfb9a1e352ae0c4855.jpg"/>
+</div>
+<div class="min-w-0 flex-1 pr-6">
+<div class="flex items-center gap-1.5">
+<span class="px-1.5 py-0.5 rounded bg-[#F6EEDD] text-[9px] text-[#9A6A3C]">项目</span>
+<span class="text-[9px] text-[#A9B6B0]">市级</span>
+</div>
+<p class="text-[13px] font-medium text-[#22332E] mt-1.5">邯郸剪纸</p>
+<p class="text-[10px] text-[#9AA9A2] mt-1">丛台区 · 赵都题材</p>
+</div>
+</a>
+<button aria-label="取消收藏" class="remove-btn absolute top-3 right-3 w-7 h-7 rounded-full bg-[#FBF1EC] flex items-center justify-center" data-id="f4">
+<iconify-icon class="text-[13px] text-[#C97A50]" icon="ph:heart-fill"></iconify-icon>
+</button>
+</div>
+<div class="fav-item relative bg-white rounded-[22px] border border-[#EDF3EC] p-3" data-cat="person">
+<a class="flex gap-3 items-center" href="inheritor-detail.html?id=liu-lizhong">
+<div class="w-[68px] h-[68px] rounded-2xl overflow-hidden bg-[#E7EFE4] shrink-0 relative">
+<img alt="Portrait of Cizhou kiln master Liu Lizhong" class="absolute inset-0 w-full h-full object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-11-24/2d21145b7bbb41dabdf5c2675ecf0172.jpg"/>
+</div>
+<div class="min-w-0 flex-1 pr-6">
+<div class="flex items-center gap-1.5">
+<span class="px-1.5 py-0.5 rounded bg-[#F3EFE2] text-[9px] text-[#9A6A3C]">传承人</span>
+<span class="text-[9px] text-[#A9B6B0]">国家级</span>
+</div>
+<p class="text-[13px] font-medium text-[#22332E] mt-1.5">刘立忠</p>
+<p class="text-[10px] text-[#9AA9A2] mt-1">磁州窑烧制技艺 · 从艺 58 年</p>
+</div>
+</a>
+<button aria-label="取消收藏" class="remove-btn absolute top-3 right-3 w-7 h-7 rounded-full bg-[#FBF1EC] flex items-center justify-center" data-id="f5">
+<iconify-icon class="text-[13px] text-[#C97A50]" icon="ph:heart-fill"></iconify-icon>
+</button>
+</div>
+<div class="fav-item relative bg-white rounded-[22px] border border-[#EDF3EC] p-3" data-cat="person">
+<a class="flex gap-3 items-center" href="inheritor-detail.html?id=han-yuming">
+<div class="w-[68px] h-[68px] rounded-2xl overflow-hidden bg-[#EFE7DA] shrink-0 relative">
+<img alt="Portrait of shadow puppeteer Han Yuming" class="absolute inset-0 w-full h-full object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-11-24/e57861e74c7b470fa3ce09d0c4af9fea.jpg"/>
+</div>
+<div class="min-w-0 flex-1 pr-6">
+<div class="flex items-center gap-1.5">
+<span class="px-1.5 py-0.5 rounded bg-[#F3EFE2] text-[9px] text-[#9A6A3C]">传承人</span>
+<span class="text-[9px] text-[#A9B6B0]">省级</span>
+</div>
+<p class="text-[13px] font-medium text-[#22332E] mt-1.5">韩玉明</p>
+<p class="text-[10px] text-[#9AA9A2] mt-1">冀南皮影戏 · 从艺 40 年</p>
+</div>
+</a>
+<button aria-label="取消收藏" class="remove-btn absolute top-3 right-3 w-7 h-7 rounded-full bg-[#FBF1EC] flex items-center justify-center" data-id="f6">
+<iconify-icon class="text-[13px] text-[#C97A50]" icon="ph:heart-fill"></iconify-icon>
+</button>
+</div>
+<div class="fav-item relative bg-white rounded-[22px] border border-[#EDF3EC] p-3" data-cat="event">
+<a class="flex gap-3 items-center" href="activity-detail.html?id=cizhou-workshop">
+<div class="w-[68px] h-[68px] rounded-2xl overflow-hidden bg-[#EAF0E4] shrink-0 relative">
+<img alt="Ceramic workshop table with brushes and cups" class="absolute inset-0 w-full h-full object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-11-24/67021822656a424993e6be466827aa61.jpg"/>
+</div>
+<div class="min-w-0 flex-1 pr-6">
+<div class="flex items-center gap-1.5">
+<span class="px-1.5 py-0.5 rounded bg-[#F9EEE6] text-[9px] text-[#C97A50]">活动</span>
+<span class="text-[9px] text-[#A9B6B0]">11 月 29 日</span>
+</div>
+<p class="text-[13px] font-medium text-[#22332E] mt-1.5">磁州窑手作体验日</p>
+<p class="text-[10px] text-[#9AA9A2] mt-1">峰峰矿区 · 余 6 位</p>
+</div>
+</a>
+<button aria-label="取消收藏" class="remove-btn absolute top-3 right-3 w-7 h-7 rounded-full bg-[#FBF1EC] flex items-center justify-center" data-id="f7">
+<iconify-icon class="text-[13px] text-[#C97A50]" icon="ph:heart-fill"></iconify-icon>
+</button>
+</div>
+<div class="fav-item relative bg-white rounded-[22px] border border-[#EDF3EC] p-3" data-cat="event">
+<a class="flex gap-3 items-center" href="activity-detail.html?id=piying-theater">
+<div class="w-[68px] h-[68px] rounded-2xl overflow-hidden bg-[#EFE7DA] shrink-0 relative">
+<img alt="Small shadow puppet theater stage" class="absolute inset-0 w-full h-full object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-11-24/ceaa534b258b49a5a66621e84154c720.jpg"/>
+</div>
+<div class="min-w-0 flex-1 pr-6">
+<div class="flex items-center gap-1.5">
+<span class="px-1.5 py-0.5 rounded bg-[#F9EEE6] text-[9px] text-[#C97A50]">活动</span>
+<span class="text-[9px] text-[#A9B6B0]">12 月 12 日</span>
+</div>
+<p class="text-[13px] font-medium text-[#22332E] mt-1.5">冀南皮影戏周末剧场</p>
+<p class="text-[10px] text-[#9AA9A2] mt-1">市群众艺术馆 · 免费</p>
+</div>
+</a>
+<button aria-label="取消收藏" class="remove-btn absolute top-3 right-3 w-7 h-7 rounded-full bg-[#FBF1EC] flex items-center justify-center" data-id="f8">
+<iconify-icon class="text-[13px] text-[#C97A50]" icon="ph:heart-fill"></iconify-icon>
+</button>
+</div>
+</div>
+<p class="hidden px-5 py-10 text-center text-[11px] text-[#9AA9A2]" id="filterEmpty">这一类还没有收藏，换个分类看看</p>
+<div class="hidden px-5 py-16 text-center" id="emptyState">
+<div class="mx-auto w-16 h-16 rounded-full bg-[#F1F6EE] flex items-center justify-center">
+<iconify-icon class="text-[26px] text-[#B9C6BF]" icon="ph:heart"></iconify-icon>
+</div>
+<p class="text-[12px] text-[#7C8B84] mt-3">这里还空着</p>
+<p class="text-[10px] text-[#A9B6B0] mt-1">去百科里点个收藏，喜欢的非遗就会留在这里</p>
+<a class="inline-block mt-3 px-4 py-2 rounded-full bg-[#2A6A5C] text-white text-[11px]" href="encyclopedia.html">去逛非遗百科</a>
+</div>
+<div class="h-6"></div>
+</main>
+<nav class="shrink-0 bg-white border-t border-[#E8F0E8] px-2 pt-2 pb-3">
+<div class="flex items-end justify-between">
+<a class="flex-1 flex flex-col items-center gap-1 py-0.5" href="home.html">
+<span class="w-10 h-7 rounded-full flex items-center justify-center"><iconify-icon class="text-[20px] text-[#9AA9A2]" icon="ph:house"></iconify-icon></span>
+<span class="text-[10px] text-[#9AA9A2]">首页</span>
+</a>
+<a class="flex-1 flex flex-col items-center gap-1 py-0.5" href="encyclopedia.html">
+<span class="w-10 h-7 rounded-full flex items-center justify-center"><iconify-icon class="text-[20px] text-[#9AA9A2]" icon="ph:book-open-text"></iconify-icon></span>
+<span class="text-[10px] text-[#9AA9A2]">非遗百科</span>
+</a>
+<a class="flex-1 flex flex-col items-center gap-1 py-0.5" href="inheritors.html">
+<span class="w-10 h-7 rounded-full flex items-center justify-center"><iconify-icon class="text-[20px] text-[#9AA9A2]" icon="ph:users-three"></iconify-icon></span>
+<span class="text-[10px] text-[#9AA9A2]">传承人</span>
+</a>
+<a class="flex-1 flex flex-col items-center gap-1 py-0.5" href="activities.html">
+<span class="w-10 h-7 rounded-full flex items-center justify-center"><iconify-icon class="text-[20px] text-[#9AA9A2]" icon="ph:calendar-dots"></iconify-icon></span>
+<span class="text-[10px] text-[#9AA9A2]">非遗活动</span>
+</a>
+<a class="flex-1 flex flex-col items-center gap-1 py-0.5" href="profile.html">
+<span class="w-10 h-7 rounded-full bg-[#EAF3EE] flex items-center justify-center"><iconify-icon class="text-[20px] text-[#2A6A5C]" icon="ph:user-circle"></iconify-icon></span>
+<span class="text-[10px] text-[#2A6A5C] font-medium">我的</span>
+</a>
+</div>
+</nav>
+<div class="hidden absolute bottom-24 left-1/2 -translate-x-1/2 z-[60] px-4 py-2 rounded-full bg-[#22332E]/90 text-white text-[11px] whitespace-nowrap" id="toast">已取消收藏</div>
+</div>
+<script>
+    var items = Array.prototype.slice.call(document.querySelectorAll('.fav-item'));
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.fav-tab'));
+    var emptyState = document.getElementById('emptyState');
+    var filterEmpty = document.getElementById('filterEmpty');
+    var toast = document.getElementById('toast');
+    var toastTimer = null;
+    var activeCat = 'all';
+
+    function showToast() {
+      toast.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toast.classList.add('hidden'); }, 1700);
+    }
+
+    function refresh() {
+      var c = { all: items.length, project: 0, person: 0, event: 0 };
+      items.forEach(function (el) {
+        if (c[el.dataset.cat] !== undefined) c[el.dataset.cat] += 1;
+      });
+      document.getElementById('totalCount').textContent = c.all;
+      document.getElementById('cAll').textContent = c.all;
+      document.getElementById('cProject').textContent = c.project;
+      document.getElementById('cPerson').textContent = c.person;
+      document.getElementById('cEvent').textContent = c.event;
+
+      var visible = 0;
+      items.forEach(function (el) {
+        var show = activeCat === 'all' || el.dataset.cat === activeCat;
+        el.style.display = show ? 'block' : 'none';
+        if (show) visible += 1;
+      });
+      emptyState.classList.toggle('hidden', c.all !== 0);
+      filterEmpty.classList.toggle('hidden', !(c.all > 0 && visible === 0));
+    }
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        tabs.forEach(function (t) {
+          t.className = 'fav-tab shrink-0 px-3.5 py-1.5 rounded-full text-[11px] bg-white border border-[#E6EFE6] text-[#5E7269]';
+        });
+        tab.className = 'fav-tab shrink-0 px-3.5 py-1.5 rounded-full text-[11px] bg-[#2A6A5C] text-white';
+        activeCat = tab.dataset.cat;
+        refresh();
+      });
+    });
+
+    items.forEach(function (card) {
+      var btn = card.querySelector('.remove-btn');
+      if (!btn) return;
+      btn.addEventListener('click', function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        items = items.filter(function (el) { return el !== card; });
+        card.remove();
+        showToast();
+        refresh();
+      });
+    });
+
+    refresh();
+  </script>
+</body>
+</html>

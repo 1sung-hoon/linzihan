@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+
+<html class="w-full h-full overflow-hidden" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>传承人详情 · 邯郸非遗</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.js"></script>
+<style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .serif {
+      font-family: "Songti SC", "Noto Serif SC", "STSong", Georgia, "Times New Roman", serif;
+    }
+  </style>
+</head>
+<body class="w-full h-full m-0 overflow-hidden flex items-center justify-center bg-[#DCE8DE]">
+<div class="w-full h-full max-w-[393px] max-h-[852px] bg-[#F8FAF4] flex flex-col overflow-hidden relative shadow-[0_24px_60px_rgba(34,58,48,0.18)]">
+<main class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden" id="personRoot">
+<div class="h-full flex items-center justify-center">
+<p class="text-[11px] text-[#9AA9A2]">正在整理匠人档案…</p>
+</div>
+</main>
+<div class="shrink-0 bg-white border-t border-[#E8F0E8] px-4 py-2.5 flex items-center gap-2">
+<button class="flex flex-col items-center justify-center gap-0.5 w-12 shrink-0" id="followBtn">
+<iconify-icon class="text-[19px] text-[#8B9A93]" icon="ph:bookmark-simple" id="followIcon"></iconify-icon>
+<span class="text-[9px] text-[#9AA9A2]" id="followText">关注</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-0.5 w-12 shrink-0" id="shareBtn">
+<iconify-icon class="text-[19px] text-[#8B9A93]" icon="ph:share-network"></iconify-icon>
+<span class="text-[9px] text-[#9AA9A2]">分享</span>
+</button>
+<a class="flex-1 h-11 rounded-full bg-[#2A6A5C] text-white text-[13px] flex items-center justify-center gap-1.5" href="project-detail.html?id=cizhou" id="projectLink">
+        看他的非遗项目
+        <iconify-icon class="text-[15px]" icon="ph:arrow-up-right"></iconify-icon>
+</a>
+</div>
+<div class="hidden absolute bottom-24 left-1/2 -translate-x-1/2 z-[60] px-4 py-2 rounded-full bg-[#22332E]/90 text-white text-[11px] whitespace-nowrap" id="toast"></div>
+</div>
+<script>
+    var PEOPLE = {
+      'liu-lizhong': {
+        name: '刘立忠',
+        level: '国家级代表性传承人',
+        project: '磁州窑烧制技艺',
+        projectId: 'cizhou',
+        born: '1948 年',
+        area: '峰峰矿区 · 彭城镇',
+        years: '58 年',
+        alt: 'Portrait of Cizhou kiln master Liu Lizhong in his pottery workshop',
+        quote: '窑火不灭，是因为总有人愿意守着它。',
+        stats: [
+          { v: '58', u: '年', l: '从艺时间' },
+          { v: '200', u: '+', l: '授徒传艺' },
+          { v: '4', u: '项', l: '恢复技法' }
+        ],
+        journey: [
+          { y: '1968', d: '进入彭城陶瓷厂，从拉坯、修坯这些最基础的活开始。' },
+          { y: '1980s', d: '走访老窑工，手抄整理白地黑花图样三百余种。' },
+          { y: '1993', d: '试着复原珍珠地划花，前后烧了 47 窑才成。' },
+          { y: '2006', d: '成为磁州窑烧制技艺首批国家级代表性传承人。' },
+          { y: '2015', d: '在彭城老窑址旁创办传习所，正式收徒授艺。' },
+          { y: '今天', d: '每周三在工坊带学生画坯，也接待来研学的孩子。' }
+        ],
+        works: ['白地黑花《缠枝牡丹》梅瓶', '珍珠地划花《婴戏》枕', '《滏阳河畔》系列陶板'],
+        story: [
+          '刘立忠第一次见到完整的磁州窑老器物，是在彭城一户人家的窗台上——一只装针线的黑釉小罐。他后来常说，那一刻他明白，磁州窑不是博物馆里的名词，是姥姥家的碗柜。',
+          '1980 年代，白地黑花的画法还有老匠人会，但「珍珠地划花」几乎断了。他拿着残片比对，自己磨了细钢管制成的戳点工具，一窑一窑试，失败了就砸掉重来。第 47 窑开窑那天，釉面上的小圆点终于连成了规整的底纹。',
+          '现在他把工坊的窗子开得很大，路过的人能看见里面画坯的手。他说，非遗不怕被看，怕的是没人看。'
+        ],
+        message: '先动手，再谈喜欢。泥巴不会骗人。',
+        event: { id: 'cizhou-workshop', name: '磁州窑手作体验日', time: '11 月 29 日 09:30' }
+      },
+      'yang-zhenhe': {
+        name: '杨振河',
+        level: '国家级代表性传承人',
+        project: '永年杨氏太极拳',
+        projectId: 'taiji',
+        born: '1953 年',
+        area: '永年区 · 广府古城',
+        years: '50 年',
+        alt: 'Portrait of taiji master Yang Zhenhe practicing by the city wall',
+        quote: '慢不是慢，是把每一寸劲都走完。',
+        stats: [
+          { v: '50', u: '年', l: '习拳时间' },
+          { v: '3000', u: '+', l: '海内外弟子' },
+          { v: '21', u: '国', l: '授拳足迹' }
+        ],
+        journey: [
+          { y: '1963', d: '随父亲在广府古城墙下学拳，先站了半年桩。' },
+          { y: '1970s', d: '开始到外地授拳，把杨氏 85 式带出永年。' },
+          { y: '1988', d: '在广府办第一个暑期公益拳班，来了 40 多个孩子。' },
+          { y: '2008', d: '被认定为国家级代表性传承人。' },
+          { y: '2019', d: '带弟子参加国际太极拳大会，台下有十几种语言。' },
+          { y: '今天', d: '每周六清晨在城墙广场带公益晨课，来者不拒。' }
+        ],
+        works: ['杨氏太极拳 85 式拳架整理', '《杨氏太极拳十三式》教学影像', '广府太极文化节集体展演'],
+        story: [
+          '杨振河教拳有个习惯：先教站，不教打。学生站不住，他就搬个小板凳坐在旁边，讲广府城的故事，讲杨露禅当年怎么把拳从陈家沟带回来。',
+          '在他看来，太极拳最难的不是动作，是「等」——等重心落稳，等呼吸沉下去，等对方先动。这套耐心，他用了五十年才讲得清楚。',
+          '如今城墙下每天清晨都有几百人，从二十岁到八十岁。他站在队伍最前面，动作不快，衣角被风掀起一点，像一截缓慢流动的水。'
+        ],
+        message: '每天十分钟，比一年一次的热血更有用。',
+        event: { id: 'taiji-morning', name: '广府古城太极晨课', time: '12 月 6 日 06:30' }
+      },
+      'han-yuming': {
+        name: '韩玉明',
+        level: '省级代表性传承人',
+        project: '冀南皮影戏',
+        projectId: 'piying',
+        born: '1962 年',
+        area: '肥乡区 · 天台山镇',
+        years: '40 年',
+        alt: 'Portrait of shadow puppeteer Han Yuming holding puppet figures',
+        quote: '灯一亮，布一拉，台下的孩子就不吵了。',
+        stats: [
+          { v: '40', u: '年', l: '从艺时间' },
+          { v: '400', u: '件', l: '收藏影人' },
+          { v: '12', u: '所', l: '授课学校' }
+        ],
+        journey: [
+          { y: '1978', d: '跟着舅父学刻影人，第一把刻刀是自行车辐条磨的。' },
+          { y: '1985', d: '组建家庭影班，农闲时在滏阳河两岸跑庙会。' },
+          { y: '1990s', d: '最忙时一年演两百多场，幕布后面只有他和一套锣鼓。' },
+          { y: '2013', d: '把 400 余件影人交给区文化馆收藏整理。' },
+          { y: '2019', d: '开始进校园教皮影社团，学生从一年级到六年级。' },
+          { y: '今天', d: '每周五在区文化馆带社团，孩子们自己写剧本。' }
+        ],
+        works: ['影人《孙悟空》', '影窗《火焰山》', '现代皮影《口罩侠》'],
+        story: [
+          '韩玉明的影箱是自己钉的，樟木，边角磨得发亮。他说影人怕潮，也怕没人动，所以每隔一阵就要拿出来在灯下走一遍。',
+          '庙会最盛的时候，他一个人演完整本《火焰山》：左手操孙悟空，右手换铁扇公主，脚踩锣鼓点，嘴里还要念白。演完掀开布，台下的老人小孩都还愣着。',
+          '现在他更喜欢去学校。孩子们刻得歪歪扭扭，他也不改，只说一句「影人是你造的，你说了算」。有个五年级学生写了出《校门口的煎饼摊》，他帮着配了锣鼓，演给全校看。'
+        ],
+        message: '别怕土，土里长出来的东西最耐看。',
+        event: { id: 'piying-theater', name: '冀南皮影戏周末剧场', time: '12 月 12 日 15:00' }
+      },
+      'guo-lanfang': {
+        name: '郭兰芳',
+        level: '省级代表性传承人',
+        project: '武安平调落子',
+        projectId: 'pingdiao',
+        born: '1968 年',
+        area: '武安市',
+        years: '36 年',
+        alt: 'Portrait of Pingdiao opera actress Guo Lanfang in stage makeup',
+        quote: '平调要吊在云里，落子要踩在地上。',
+        stats: [
+          { v: '36', u: '年', l: '舞台生涯' },
+          { v: '2000', u: '+', l: '演出场次' },
+          { v: '9', u: '位', l: '带教学员' }
+        ],
+        journey: [
+          { y: '1986', d: '考进武安戏校，第一天练嗓把嗓子练哑了。' },
+          { y: '1992', d: '主演《端花》里的二姐，拿到省里青年演员奖。' },
+          { y: '2000s', d: '跟着剧团下乡，一年有大半时间住在乡镇礼堂。' },
+          { y: '2018', d: '开始带青年演员，一句唱腔能磨一星期。' },
+          { y: '今天', d: '每周在武安剧场排练，也去小学讲戏曲常识课。' }
+        ],
+        works: ['《端花》饰 小二姐', '《借髢髢》饰 王嫂', '《桃花庵》饰 陈妙善'],
+        story: [
+          '郭兰芳的嗓子是「土」出来的。小时候在村里听广播里的平调，跟着学，把武安话的声调唱进旋律里，反倒成了她最被认可的味儿。',
+          '平调和落子在一个团里，她两种都演：平调要挺直腰、气沉丹田，落子要松肩、眼里带笑。同一天演下来，嗓子像被两把不同的锉刀磨过。',
+          '她带学生有个规矩，先学方言再学唱。「你连武安话的拐弯都没摸到，唱出来就是普通话加旋律，不是平调。」'
+        ],
+        message: '先听懂方言，再听懂戏。',
+        event: { id: 'pingdiao-show', name: '武安平调落子惠民演出', time: '12 月 20 日 19:30' }
+      },
+      'zhang-xiulan': {
+        name: '张秀兰',
+        level: '市级代表性传承人',
+        project: '邯郸剪纸',
+        projectId: 'jianzhi',
+        born: '1971 年',
+        area: '丛台区',
+        years: '30 年',
+        alt: 'Portrait of paper cutting artist Zhang Xiulan holding red paper',
+        quote: '剪子走的路，其实是心里想的路。',
+        stats: [
+          { v: '30', u: '年', l: '剪纸时间' },
+          { v: '400', u: '+', l: '公益学员' },
+          { v: '3', u: '幅', l: '长卷作品' }
+        ],
+        journey: [
+          { y: '1993', d: '跟着母亲学剪窗花，先剪喜字和石榴。' },
+          { y: '2001', d: '第一次把丛台剪进作品，被邻居要走了三张。' },
+          { y: '2012', d: '在社区开公益剪纸班，从六个人开到三十个人。' },
+          { y: '2021', d: '被认定为邯郸剪纸市级代表性传承人。' },
+          { y: '今天', d: '每月在丛台区文化馆办一次工作坊，来的人都能带走一张。' }
+        ],
+        works: ['《赵都胜景》长卷', '《丛台春晓》', '《磁州窑火》'],
+        story: [
+          '张秀兰的剪纸桌上有三把剪刀：大的开形、中的修边、小的点睛。她说工具不贵，贵的是手上的分寸。',
+          '2016 年她开始做《赵都胜景》长卷，把丛台、学步桥、回车巷、黄粱梦一路剪过去。为了看清屋檐的弧度，她在丛台公园坐了一整个下午，画了七张速写。',
+          '她的课堂从不发模板。「照着剪，剪得再像也是别人的。你要剪你家门口那棵树，剪坏了也是你的。」'
+        ],
+        message: '先剪坏一百张纸，手就记住路了。',
+        event: { id: 'jianzhi-newyear', name: '剪纸迎新春工作坊', time: '1 月 16 日 14:00' }
+      },
+      'li-helin': {
+        name: '李河林',
+        level: '市级代表性传承人',
+        project: '彩布拧台',
+        projectId: 'caibu',
+        born: '1957 年',
+        area: '丛台区',
+        years: '45 年',
+        alt: 'Portrait of craftsman Li Helin twisting colorful cloth around bamboo frames',
+        quote: '布是软的，扎起来比木头还硬气。',
+        stats: [
+          { v: '45', u: '年', l: '扎彩经验' },
+          { v: '12', u: '人', l: '固定团队' },
+          { v: '6', u: '米', l: '最高彩楼' }
+        ],
+        journey: [
+          { y: '1979', d: '跟着师傅学扎彩，从打绳结、削木杆开始。' },
+          { y: '1986', d: '第一次独立扎起六米高的彩楼，用了九天。' },
+          { y: '2003', d: '主持丛台区春节彩台，从设计到上布全流程负责。' },
+          { y: '2020', d: '被认定为彩布拧台市级代表性传承人。' },
+          { y: '今天', d: '带着 12 人团队做节庆拧台，也做小型文创摆件。' }
+        ],
+        works: ['彩布《娲皇阁》', '彩布《丛台》', '六米节庆彩牌楼'],
+        story: [
+          '彩布拧台最要紧的是「立得住」。木杆要选直的杉木，绳子要勒紧，布要先浆过才有骨架。李河林说，扎台子像搭一个只活七天的房子。',
+          '他最得意的一次，是给一场庙会扎了六米高的彩楼，风大，布面鼓起来像帆。他带着人连夜加固，第二天太阳出来，彩楼在风里纹丝不动。',
+          '如今他做了一些巴掌大的小彩台，放在文创店里。「先让人看见这个东西有多好玩，再谈学不学。」'
+        ],
+        message: '会打结，就能开始。',
+        event: null
+      }
+    };
+
+    var root = document.getElementById('personRoot');
+    var followBtn = document.getElementById('followBtn');
+    var followIcon = document.getElementById('followIcon');
+    var followText = document.getElementById('followText');
+    var projectLink = document.getElementById('projectLink');
+    var toast = document.getElementById('toast');
+    var toastTimer = null;
+    var followed = false;
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toast.classList.add('hidden'); }, 1900);
+    }
+
+    function getParam(name) {
+      return new URLSearchParams(window.location.search).get(name) || '';
+    }
+
+    function renderPerson(id) {
+      var p = PEOPLE[id] || PEOPLE['liu-lizhong'];
+      document.title = p.name + ' · 邯郸非遗传承人';
+      followed = false;
+      followIcon.setAttribute('icon', 'ph:bookmark-simple');
+      followIcon.className = 'text-[19px] text-[#8B9A93]';
+      followText.textContent = '关注';
+      followText.className = 'text-[9px] text-[#9AA9A2]';
+      projectLink.setAttribute('href', 'project-detail.html?id=' + p.projectId);
+      projectLink.innerHTML = '看他的' + p.project + ' <iconify-icon icon="ph:arrow-up-right" class="text-[15px]"></iconify-icon>';
+
+      var stats = p.stats.map(function (s) {
+        return '<div class="text-center px-1"><p class="serif text-[18px] text-[#2A6A5C] font-semibold leading-none">' + s.v +
+          '<span class="text-[9px] font-normal ml-0.5">' + s.u + '</span></p>' +
+          '<p class="text-[9px] text-[#9AA9A2] mt-1.5">' + s.l + '</p></div>';
+      }).join('');
+
+      var journey = p.journey.map(function (item) {
+        return '<div class="relative pl-5 pb-4">' +
+          '<span class="absolute left-[3px] top-[7px] w-1.5 h-1.5 rounded-full bg-[#3C8B79]"></span>' +
+          '<span class="absolute left-[5px] top-[18px] bottom-0 w-px bg-[#E2EDE1]"></span>' +
+          '<p class="serif text-[12px] text-[#3C8B79] font-semibold">' + item.y + '</p>' +
+          '<p class="text-[10.5px] text-[#7C8B84] leading-[1.75] mt-1">' + item.d + '</p></div>';
+      }).join('');
+
+      var works = p.works.map(function (w, i) {
+        return '<div class="shrink-0 w-[146px] rounded-2xl border border-[#EDF3EC] bg-white overflow-hidden">' +
+          '<div class="h-[68px] bg-gradient-to-br from-[#F3EFE2] to-[#E7F0E8] flex items-center justify-center">' +
+          '<iconify-icon icon="ph:medal" class="text-[26px] text-[#9A6A3C]/45"></iconify-icon></div>' +
+          '<div class="p-2.5"><p class="text-[11px] text-[#22332E] leading-snug">' + w + '</p>' +
+          '<p class="text-[9px] text-[#A9B6B0] mt-1">代表作品 0' + (i + 1) + '</p></div></div>';
+      }).join('');
+
+      var story = p.story.map(function (para) {
+        return '<p class="text-[11.5px] text-[#6B7C74] leading-[2] mt-3">' + para + '</p>';
+      }).join('');
+
+      var eventBlock = p.event
+        ? '<a href="activity-detail.html?id=' + p.event.id + '" class="mt-3 flex items-center gap-3 bg-gradient-to-r from-[#2E6E5E] to-[#4C937F] rounded-[22px] p-3.5">' +
+          '<div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center shrink-0"><iconify-icon icon="ph:calendar-check" class="text-[19px] text-white"></iconify-icon></div>' +
+          '<div class="min-w-0 flex-1"><p class="text-[12.5px] text-white">' + p.event.name + '</p>' +
+          '<p class="text-[9.5px] text-white/70 mt-1">' + p.event.time + ' · 有机会见到本人</p></div>' +
+          '<span class="shrink-0 px-2.5 py-1 rounded-full bg-white/20 text-[9px] text-white">去报名</span></a>'
+        : '<div class="mt-3 bg-white rounded-[22px] border border-[#EDF3EC] p-4">' +
+          '<p class="text-[11px] text-[#7C8B84] leading-relaxed">暂无公开场次，可关注传承人后续的节庆展演。</p></div>';
+
+      root.innerHTML =
+        '<section class="relative h-[320px] bg-[#2E6E5E] overflow-hidden">' +
+          '<img src="/agent-py/static/source/images/placeholder.svg" alt="' + p.alt + '" class="absolute inset-0 w-full h-full object-cover" />' +
+          '<div class="absolute inset-0 bg-gradient-to-t from-[#17322B] via-[#17322B]/40 to-[#17322B]/5"></div>' +
+          '<div class="absolute top-0 inset-x-0 px-4 pt-4 flex items-center justify-between">' +
+            '<a href="inheritors.html" class="w-9 h-9 rounded-full bg-white/20 backdrop-blur flex items-center justify-center"><iconify-icon icon="ph:arrow-left" class="text-[16px] text-white"></iconify-icon></a>' +
+            '<span class="px-2.5 py-1 rounded-full bg-white/20 backdrop-blur text-[9px] text-white">' + p.level + '</span>' +
+          '</div>' +
+          '<div class="absolute inset-x-0 bottom-0 px-5 pb-6">' +
+            '<p class="text-[10px] text-[#CFE4D6] tracking-wider">' + p.project + ' · ' + p.area + '</p>' +
+            '<h1 class="serif text-[27px] text-white font-semibold mt-1.5">' + p.name + '</h1>' +
+            '<p class="text-[11px] text-white/75 mt-2 leading-relaxed">「' + p.quote + '」</p>' +
+          '</div>' +
+        '</section>' +
+
+        '<section class="px-5 -mt-3 relative z-10">' +
+          '<div class="bg-white rounded-[20px] border border-[#EDF3EC] grid grid-cols-3 divide-x divide-[#F1F5EE] py-3 shadow-[0_8px_22px_rgba(42,106,92,0.06)]">' + stats + '</div>' +
+        '</section>' +
+
+        '<section class="px-5 mt-5">' +
+          '<div class="flex items-center gap-4 text-[10px] text-[#8B9A93]">' +
+            '<span class="flex items-center gap-1"><iconify-icon icon="ph:cake" class="text-[12px]"></iconify-icon>' + p.born + '生</span>' +
+            '<span class="flex items-center gap-1"><iconify-icon icon="ph:map-pin" class="text-[12px]"></iconify-icon>' + p.area + '</span>' +
+            '<span class="flex items-center gap-1"><iconify-icon icon="ph:hourglass" class="text-[12px]"></iconify-icon>从艺 ' + p.years + '</span>' +
+          '</div>' +
+        '</section>' +
+
+        '<section class="px-5 mt-6">' +
+          '<div class="flex items-center gap-2"><span class="w-1 h-3.5 rounded-full bg-[#3C8B79]"></span><h2 class="serif text-[16px] font-semibold text-[#22332E]">从业经历</h2></div>' +
+          '<div class="mt-3">' + journey + '</div>' +
+        '</section>' +
+
+        '<section class="mt-2">' +
+          '<div class="px-5 flex items-center gap-2"><span class="w-1 h-3.5 rounded-full bg-[#9A6A3C]"></span><h2 class="serif text-[16px] font-semibold text-[#22332E]">代表作品</h2></div>' +
+          '<div class="mt-3 flex gap-2.5 overflow-x-auto px-5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">' + works + '</div>' +
+        '</section>' +
+
+        '<section class="px-5 mt-6">' +
+          '<div class="flex items-center gap-2"><span class="w-1 h-3.5 rounded-full bg-[#C97A50]"></span><h2 class="serif text-[16px] font-semibold text-[#22332E]">传承故事</h2></div>' +
+          story +
+        '</section>' +
+
+        '<section class="px-5 mt-5">' +
+          '<div class="rounded-[22px] bg-[#F1F6EE] border border-[#E4EEDF] p-4">' +
+            '<p class="text-[9px] tracking-[0.24em] text-[#A9B6B0]">A WORD FOR YOU</p>' +
+            '<p class="serif text-[15px] leading-[1.9] text-[#2A6A5C] mt-2">「' + p.message + '」</p>' +
+            '<p class="text-[9px] text-[#9AA9A2] mt-2">—— ' + p.name + ' 写给年轻人的一句话</p>' +
+          '</div>' +
+        '</section>' +
+
+        '<section class="px-5 mt-6">' +
+          '<div class="flex items-center justify-between"><h2 class="serif text-[16px] font-semibold text-[#22332E]">线下见一面</h2>' +
+          '<a href="activities.html" class="text-[10px] text-[#3C8B79]">全部活动</a></div>' + eventBlock +
+        '</section>' +
+
+        '<section class="px-5 mt-5">' +
+          '<a href="project-detail.html?id=' + p.projectId + '" class="flex items-center gap-3 bg-white rounded-[22px] border border-[#EDF3EC] p-3.5">' +
+            '<div class="w-10 h-10 rounded-xl bg-[#EAF3EE] flex items-center justify-center"><iconify-icon icon="ph:book-open-text" class="text-[18px] text-[#3C8B79]"></iconify-icon></div>' +
+            '<div class="min-w-0 flex-1"><p class="text-[12.5px] text-[#22332E]">' + p.project + '</p>' +
+            '<p class="text-[9.5px] text-[#9AA9A2] mt-1">查看项目的起源、工艺与代表作品</p></div>' +
+            '<iconify-icon icon="ph:caret-right" class="text-[13px] text-[#C3CFC8]"></iconify-icon>' +
+          '</a>' +
+        '</section>' +
+
+        '<div class="h-6"></div>';
+    }
+
+    followBtn.addEventListener('click', function () {
+      followed = !followed;
+      followIcon.setAttribute('icon', followed ? 'ph:bookmark-simple-fill' : 'ph:bookmark-simple');
+      followIcon.className = followed ? 'text-[19px] text-[#C97A50]' : 'text-[19px] text-[#8B9A93]';
+      followText.textContent = followed ? '已关注' : '关注';
+      followText.className = followed ? 'text-[9px] text-[#C97A50]' : 'text-[9px] text-[#9AA9A2]';
+      showToast(followed ? '已关注，有新场次会提醒你' : '已取消关注');
+    });
+
+    document.getElementById('shareBtn').addEventListener('click', function () {
+      showToast('分享卡片已生成，长按可保存');
+    });
+
+    renderPerson(getParam('id'));
+  </script>
+</body>
+</html>

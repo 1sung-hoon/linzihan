@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+
+<html class="w-full h-full overflow-hidden" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>邯郸非遗 · 首页</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.js"></script>
+<style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .serif {
+      font-family: "Songti SC", "Noto Serif SC", "STSong", Georgia, "Times New Roman", serif;
+    }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .rise { animation: rise .5s ease both; }
+  </style>
+</head>
+<body class="w-full h-full m-0 overflow-hidden flex items-center justify-center bg-[#DCE8DE]">
+<div class="w-full h-full max-w-[393px] max-h-[852px] bg-[#F8FAF4] flex flex-col overflow-hidden relative shadow-[0_24px_60px_rgba(34,58,48,0.18)]">
+<main class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden">
+<!-- 顶部品牌区 -->
+<div class="px-5 pt-5 flex items-start justify-between">
+<div>
+<p class="text-[9px] tracking-[0.3em] text-[#A2B1AA]">HANDAN · INTANGIBLE HERITAGE</p>
+<h1 class="serif text-[23px] leading-tight font-semibold text-[#22332E] mt-1.5">邯郸非遗<span class="text-[#3C8B79]"> · </span>见字如面</h1>
+<p class="text-[11px] text-[#8B9A93] mt-1">把三千年赵都的手艺，装进口袋</p>
+</div>
+<a class="w-10 h-10 rounded-full bg-white border border-[#E6EFE6] flex items-center justify-center relative" href="profile.html">
+<iconify-icon class="text-[18px] text-[#4A5F58]" icon="ph:bell"></iconify-icon>
+<span class="absolute top-2.5 right-2.5 w-1.5 h-1.5 rounded-full bg-[#C97A50]"></span>
+</a>
+</div>
+<!-- 搜索 -->
+<div class="px-5 mt-4 relative">
+<div class="flex items-center gap-2 bg-white rounded-full border border-[#E6EFE6] pl-4 pr-1.5 py-1.5 shadow-[0_6px_18px_rgba(42,106,92,0.06)]">
+<iconify-icon class="text-[17px] text-[#8B9A93]" icon="ph:magnifying-glass"></iconify-icon>
+<input autocomplete="off" class="flex-1 w-full min-w-0 bg-transparent text-[13px] text-[#22332E] placeholder:text-[#A9B6B0] outline-none py-1.5" id="searchInput" placeholder="搜一搜：磁州窑 / 皮影戏 / 太极" type="text"/>
+<span class="shrink-0 px-2 py-1 rounded-full bg-[#EAF3EE] text-[10px] text-[#3C8B79]">8 项非遗</span>
+</div>
+<div class="hidden absolute left-5 right-5 top-[54px] z-30 bg-white rounded-2xl border border-[#E6EFE6] shadow-[0_18px_44px_rgba(34,58,48,0.16)] p-2" id="searchPanel">
+<p class="px-2 pt-1 pb-1.5 text-[10px] tracking-[0.18em] text-[#A9B6B0]">非遗项目</p>
+<div class="max-h-[228px] overflow-y-auto [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden">
+<a class="search-item flex items-center gap-3 px-2 py-2 rounded-xl hover:bg-[#F5F9F3]" data-k="磁州窑 陶瓷 峰峰 彭城 白地黑花" href="project-detail.html?id=cizhou">
+<span class="w-8 h-8 rounded-lg bg-[#EAF3EE] flex items-center justify-center"><iconify-icon class="text-[16px] text-[#3C8B79]" icon="ph:jar"></iconify-icon></span>
+<span class="text-[13px] text-[#2C3D37]">磁州窑烧制技艺</span>
+<span class="ml-auto text-[10px] text-[#A9B6B0]">国家级</span>
+</a>
+<a class="search-item flex items-center gap-3 px-2 py-2 rounded-xl hover:bg-[#F5F9F3]" data-k="太极拳 永年 广府 杨氏 武术" href="project-detail.html?id=taiji">
+<span class="w-8 h-8 rounded-lg bg-[#EAF3EE] flex items-center justify-center"><iconify-icon class="text-[16px] text-[#3C8B79]" icon="ph:yin-yang"></iconify-icon></span>
+<span class="text-[13px] text-[#2C3D37]">永年杨氏太极拳</span>
+<span class="ml-auto text-[10px] text-[#A9B6B0]">国家级</span>
+</a>
+<a class="search-item flex items-center gap-3 px-2 py-2 rounded-xl hover:bg-[#F5F9F3]" data-k="皮影 冀南 肥乡 成安 影戏" href="project-detail.html?id=piying">
+<span class="w-8 h-8 rounded-lg bg-[#EAF3EE] flex items-center justify-center"><iconify-icon class="text-[16px] text-[#3C8B79]" icon="ph:film-strip"></iconify-icon></span>
+<span class="text-[13px] text-[#2C3D37]">冀南皮影戏</span>
+<span class="ml-auto text-[10px] text-[#A9B6B0]">国家级</span>
+</a>
+<a class="search-item flex items-center gap-3 px-2 py-2 rounded-xl hover:bg-[#F5F9F3]" data-k="平调 落子 武安 戏曲 梆子" href="project-detail.html?id=pingdiao">
+<span class="w-8 h-8 rounded-lg bg-[#EAF3EE] flex items-center justify-center"><iconify-icon class="text-[16px] text-[#3C8B79]" icon="ph:music-notes"></iconify-icon></span>
+<span class="text-[13px] text-[#2C3D37]">武安平调落子</span>
+<span class="ml-auto text-[10px] text-[#A9B6B0]">国家级</span>
+</a>
+<a class="search-item flex items-center gap-3 px-2 py-2 rounded-xl hover:bg-[#F5F9F3]" data-k="女娲 涉县 娲皇宫 祭典 庙会" href="project-detail.html?id=nvwa">
+<span class="w-8 h-8 rounded-lg bg-[#EAF3EE] flex items-center justify-center"><iconify-icon class="text-[16px] text-[#3C8B79]" icon="ph:hands-praying"></iconify-icon></span>
+<span class="text-[13px] text-[#2C3D37]">女娲祭典</span>
+<span class="ml-auto text-[10px] text-[#A9B6B0]">国家级</span>
+</a>
+<a class="search-item flex items-center gap-3 px-2 py-2 rounded-xl hover:bg-[#F5F9F3]" data-k="剪纸 窗花 丛台 手作" href="project-detail.html?id=jianzhi">
+<span class="w-8 h-8 rounded-lg bg-[#EAF3EE] flex items-center justify-center"><iconify-icon class="text-[16px] text-[#3C8B79]" icon="ph:scissors"></iconify-icon></span>
+<span class="text-[13px] text-[#2C3D37]">邯郸剪纸</span>
+<span class="ml-auto text-[10px] text-[#A9B6B0]">市级</span>
+</a>
+<a class="search-item flex items-center gap-3 px-2 py-2 rounded-xl hover:bg-[#F5F9F3]" data-k="彩布 拧台 丛台 扎彩" href="project-detail.html?id=caibu">
+<span class="w-8 h-8 rounded-lg bg-[#EAF3EE] flex items-center justify-center"><iconify-icon class="text-[16px] text-[#3C8B79]" icon="ph:sparkle"></iconify-icon></span>
+<span class="text-[13px] text-[#2C3D37]">彩布拧台</span>
+<span class="ml-auto text-[10px] text-[#A9B6B0]">市级</span>
+</a>
+<a class="search-item flex items-center gap-3 px-2 py-2 rounded-xl hover:bg-[#F5F9F3]" data-k="抬花桌 永年 元宵 民俗" href="project-detail.html?id=taihuazhuo">
+<span class="w-8 h-8 rounded-lg bg-[#EAF3EE] flex items-center justify-center"><iconify-icon class="text-[16px] text-[#3C8B79]" icon="ph:confetti"></iconify-icon></span>
+<span class="text-[13px] text-[#2C3D37]">永年抬花桌</span>
+<span class="ml-auto text-[10px] text-[#A9B6B0]">市级</span>
+</a>
+</div>
+<p class="hidden px-3 py-4 text-center text-[11px] text-[#9AA9A2]" id="searchEmpty">没有找到相关非遗，试试「皮影」或「太极」</p>
+</div>
+</div>
+<!-- 轮播 -->
+<div class="px-5 mt-4">
+<div class="relative h-[178px] rounded-[26px] overflow-hidden bg-[#2E6E5E]" id="carousel">
+<a class="slide absolute inset-0 block transition-opacity duration-700" href="project-detail.html?id=cizhou">
+<img alt="Cizhou kiln ceramic vase painted with black floral patterns" class="absolute inset-0 w-full h-full object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-11-24/a57b91d443464fec80e36a001e82ac76.jpg"/>
+<div class="absolute inset-0 bg-gradient-to-r from-[#1E4C41]/90 via-[#2E6E5E]/70 to-[#2E6E5E]/10"></div>
+<iconify-icon class="absolute -right-2 bottom-0 text-[122px] text-white/10" icon="ph:jar"></iconify-icon>
+<div class="relative h-full flex flex-col justify-between p-5">
+<span class="self-start px-2 py-1 rounded-full bg-white/20 backdrop-blur text-[10px] text-white">国家级非遗 · 磁州窑</span>
+<div>
+<p class="serif text-[22px] text-white font-semibold leading-snug">千年窑火，白地黑花</p>
+<p class="text-[11px] text-white/80 mt-1.5">漳河边的一捧土，烧出北方民窑的传奇</p>
+</div>
+</div>
+</a>
+<a class="slide absolute inset-0 block transition-opacity duration-700 opacity-0 pointer-events-none" href="project-detail.html?id=taiji">
+<img alt="Elderly taiji master practicing in the ancient Guangfu city" class="absolute inset-0 w-full h-full object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-11-24/9ca37860581841d7b72c0e86e96b8988.jpg"/>
+<div class="absolute inset-0 bg-gradient-to-r from-[#3B4A3A]/90 via-[#55684F]/65 to-[#55684F]/10"></div>
+<iconify-icon class="absolute -right-1 bottom-0 text-[118px] text-white/10" icon="ph:yin-yang"></iconify-icon>
+<div class="relative h-full flex flex-col justify-between p-5">
+<span class="self-start px-2 py-1 rounded-full bg-white/20 backdrop-blur text-[10px] text-white">国家级非遗 · 杨氏太极拳</span>
+<div>
+<p class="serif text-[22px] text-white font-semibold leading-snug">在广府古城，慢下来</p>
+<p class="text-[11px] text-white/80 mt-1.5">一套 85 式，绵里藏针，以柔克刚</p>
+</div>
+</div>
+</a>
+<a class="slide absolute inset-0 block transition-opacity duration-700 opacity-0 pointer-events-none" href="badges.html">
+<img alt="Decorative stamps and postcards of Handan heritage" class="absolute inset-0 w-full h-full object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-11-24/657151db23594d448e68143bd63e357a.jpg"/>
+<div class="absolute inset-0 bg-gradient-to-r from-[#8A6A3B]/90 via-[#A5824C]/65 to-[#A5824C]/10"></div>
+<iconify-icon class="absolute -right-2 bottom-0 text-[120px] text-white/10" icon="ph:seal-check"></iconify-icon>
+<div class="relative h-full flex flex-col justify-between p-5">
+<span class="self-start px-2 py-1 rounded-full bg-white/25 backdrop-blur text-[10px] text-white">趣味打卡 · 集章记</span>
+<div>
+<p class="serif text-[22px] text-white font-semibold leading-snug">集齐 8 枚非遗印章</p>
+<p class="text-[11px] text-white/80 mt-1.5">线下走一走，把这城的技艺盖进本子</p>
+</div>
+</div>
+</a>
+<div class="absolute bottom-4 right-4 flex items-center gap-1.5">
+<button aria-label="第一张" class="dot h-1.5 w-5 rounded-full bg-white transition-all"></button>
+<button aria-label="第二张" class="dot h-1.5 w-1.5 rounded-full bg-white/45 transition-all"></button>
+<button aria-label="第三张" class="dot h-1.5 w-1.5 rounded-full bg-white/45 transition-all"></button>
+</div>
+</div>
+</div>
+<!-- 快捷入口 -->
+<div class="px-5 mt-5 grid grid-cols-4 gap-2">
+<a class="flex flex-col items-center gap-2" href="encyclopedia.html">
+<span class="w-12 h-12 rounded-2xl bg-white border border-[#E9F1E9] shadow-[0_6px_16px_rgba(42,106,92,0.07)] flex items-center justify-center">
+<iconify-icon class="text-[22px] text-[#3C8B79]" icon="ph:book-open-text"></iconify-icon>
+</span>
+<span class="text-[11px] text-[#3D514A]">非遗百科</span>
+</a>
+<a class="flex flex-col items-center gap-2" href="inheritors.html">
+<span class="w-12 h-12 rounded-2xl bg-white border border-[#E9F1E9] shadow-[0_6px_16px_rgba(42,106,92,0.07)] flex items-center justify-center">
+<iconify-icon class="text-[22px] text-[#3C8B79]" icon="ph:users-three"></iconify-icon>
+</span>
+<span class="text-[11px] text-[#3D514A]">传承人</span>
+</a>
+<a class="flex flex-col items-center gap-2" href="activities.html">
+<span class="w-12 h-12 rounded-2xl bg-white border border-[#E9F1E9] shadow-[0_6px_16px_rgba(42,106,92,0.07)] flex items-center justify-center">
+<iconify-icon class="text-[22px] text-[#3C8B79]" icon="ph:calendar-check"></iconify-icon>
+</span>
+<span class="text-[11px] text-[#3D514A]">活动报名</span>
+</a>
+<a class="flex flex-col items-center gap-2" href="badges.html">
+<span class="w-12 h-12 rounded-2xl bg-white border border-[#E9F1E9] shadow-[0_6px_16px_rgba(42,106,92,0.07)] flex items-center justify-center">
+<iconify-icon class="text-[22px] text-[#C97A50]" icon="ph:medal"></iconify-icon>
+</span>
+<span class="text-[11px] text-[#3D514A]">打卡勋章</span>
+</a>
+</div>
+<!-- 今日推荐 -->
+<div class="px-5 mt-7 flex items-end justify-between">
+<div>
+<h2 class="serif text-[17px] font-semibold text-[#22332E]">今日推荐</h2>
+<p class="text-[11px] text-[#9AA9A2] mt-0.5">从八项邯郸非遗里，挑一件慢慢看</p>
+</div>
+<a class="text-[11px] text-[#3C8B79] flex items-center gap-0.5" href="encyclopedia.html">
+          全部 <iconify-icon class="text-[11px]" icon="ph:caret-right"></iconify-icon>
+</a>
+</div>
+<div class="mt-3 flex gap-3 overflow-x-auto px-5 pb-1 [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden">
+<a class="shrink-0 w-[152px] bg-white rounded-[20px] border border-[#EDF3EC] overflow-hidden" href="project-detail.html?id=piying">
+<div class="relative h-[104px] bg-[#E7EFE4] overflow-hidden">
+<img alt="Handmade shadow puppets from southern Hebei" class="absolute inset-0 w-full h-full object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-11-24/847ba7f02a194e75b07836b413d35785.jpg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#22332E]/55 to-transparent"></div>
+<span class="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-white/80 text-[9px] text-[#2A6A5C]">国家级</span>
+<p class="absolute bottom-2 left-2.5 text-[11px] text-white">肥乡 · 一盏灯一台戏</p>
+</div>
+<div class="p-3">
+<p class="text-[13px] font-medium text-[#22332E]">冀南皮影戏</p>
+<p class="text-[10px] text-[#9AA9A2] mt-1">牛皮刻影，土腔土调</p>
+</div>
+</a>
+<a class="shrink-0 w-[152px] bg-white rounded-[20px] border border-[#EDF3EC] overflow-hidden" href="project-detail.html?id=taiji">
+<div class="relative h-[104px] bg-[#E7EFE4] overflow-hidden">
+<img alt="Taiji practitioners in green robes at Guangfu ancient city" class="absolute inset-0 w-full h-full object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-11-24/955eb719b0ab4912a9f2030fba255fde.jpg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#22332E]/55 to-transparent"></div>
+<span class="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-white/80 text-[9px] text-[#2A6A5C]">国家级</span>
+<p class="absolute bottom-2 left-2.5 text-[11px] text-white">永年 · 广府古城</p>
+</div>
+<div class="p-3">
+<p class="text-[13px] font-medium text-[#22332E]">永年杨氏太极拳</p>
+<p class="text-[10px] text-[#9AA9A2] mt-1">以柔克刚，绵里藏针</p>
+</div>
+</a>
+<a class="shrink-0 w-[152px] bg-white rounded-[20px] border border-[#EDF3EC] overflow-hidden" href="project-detail.html?id=jianzhi">
+<div class="relative h-[104px] bg-[#F4EBDC] overflow-hidden">
+<img alt="Red paper cuttings of Handan landscapes" class="absolute inset-0 w-full h-full object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-11-24/8ebe1f3d71334843860b76079366fb4d.jpg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#22332E]/50 to-transparent"></div>
+<span class="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-white/80 text-[9px] text-[#9A6A3C]">市级</span>
+<p class="absolute bottom-2 left-2.5 text-[11px] text-white">丛台 · 一剪生花</p>
+</div>
+<div class="p-3">
+<p class="text-[13px] font-medium text-[#22332E]">邯郸剪纸</p>
+<p class="text-[10px] text-[#9AA9A2] mt-1">窗花里的赵都风景</p>
+</div>
+</a>
+<a class="shrink-0 w-[152px] bg-white rounded-[20px] border border-[#EDF3EC] overflow-hidden" href="project-detail.html?id=nvwa">
+<div class="relative h-[104px] bg-[#EDE9DA] overflow-hidden">
+<img alt="Nvwa Palace temple on Zhonghuang mountain in She county" class="absolute inset-0 w-full h-full object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-11-24/7fdb9daca828412e8d15653fd7db8a70.jpg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#22332E]/55 to-transparent"></div>
+<span class="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-white/80 text-[9px] text-[#2A6A5C]">国家级</span>
+<p class="absolute bottom-2 left-2.5 text-[11px] text-white">涉县 · 中皇山</p>
+</div>
+<div class="p-3">
+<p class="text-[13px] font-medium text-[#22332E]">女娲祭典</p>
+<p class="text-[10px] text-[#9AA9A2] mt-1">三月十五，赴一场古礼</p>
+</div>
+</a>
+</div>
+<!-- 打卡进度 -->
+<a class="mx-5 mt-5 block rounded-[24px] bg-gradient-to-br from-[#2E6E5E] to-[#5C9C86] p-5 relative overflow-hidden" href="badges.html">
+<iconify-icon class="absolute -right-3 -bottom-3 text-[92px] text-white/10" icon="ph:seal-check"></iconify-icon>
+<div class="relative">
+<div class="flex items-center gap-2">
+<span class="text-[10px] px-2 py-0.5 rounded-full bg-white/20 text-white">本周打卡</span>
+<span class="text-[10px] text-white/70">邯郸非遗集章计划</span>
+</div>
+<p class="serif text-[19px] text-white mt-2.5">已连续打卡 <span class="text-[#F6E3BE]">3</span> 天，再走 1 站换徽章</p>
+<div class="mt-3 flex items-center gap-1.5">
+<span class="flex-1 h-1.5 rounded-full bg-white/25 overflow-hidden"><span class="block h-full w-[42%] rounded-full bg-[#F6E3BE]"></span></span>
+<span class="text-[10px] text-white/80">8 枚中集 3 枚</span>
+</div>
+</div>
+</a>
+<!-- 文化资讯 -->
+<div class="px-5 mt-7 flex items-end justify-between">
+<h2 class="serif text-[17px] font-semibold text-[#22332E]">文化资讯</h2>
+<span class="text-[10px] text-[#A9B6B0]">更新于 2026.11.24</span>
+</div>
+<div class="px-5 mt-3 space-y-3">
+<a class="flex gap-3 bg-white rounded-[20px] border border-[#EDF3EC] p-3" href="project-detail.html?id=cizhou">
+<div class="relative w-[84px] h-[76px] rounded-2xl overflow-hidden bg-[#EAF1E7] shrink-0">
+<img alt="Archaeologists excavating a Jin dynasty kiln site in Cizhou" class="absolute inset-0 w-full h-full object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-11-24/8deb16b830044cecac4cb9022fc8a9aa.jpg"/>
+<span class="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-white/85 text-[8px] text-[#3C8B79]">考古</span>
+</div>
+<div class="min-w-0 flex-1">
+<p class="text-[13px] leading-[1.5] text-[#22332E] font-medium">磁州窑遗址新发现：金代窑炉群完成清理</p>
+<p class="text-[10px] text-[#9AA9A2] leading-relaxed mt-1.5 line-clamp-2">峰峰矿区彭城镇新清理出 3 座金代馒头窑，出土白地黑花瓷片 200 余件。</p>
+<div class="flex items-center gap-2 mt-2 text-[9px] text-[#A9B6B0]">
+<span>邯郸市文研所</span><span class="w-0.5 h-0.5 rounded-full bg-[#C9D4CD]"></span><span>2 小时前</span>
+</div>
+</div>
+</a>
+<a class="flex gap-3 bg-white rounded-[20px] border border-[#EDF3EC] p-3" href="activity-detail.html?id=taiji-morning">
+<div class="relative w-[84px] h-[76px] rounded-2xl overflow-hidden bg-[#EAF1E7] shrink-0">
+<img alt="Morning taiji practice at Guangfu ancient city wall" class="absolute inset-0 w-full h-full object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-11-24/406329b79d1e40a3bedbeba51dcde47d.jpg"/>
+<span class="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-white/85 text-[8px] text-[#9A6A3C]">现场</span>
+</div>
+<div class="min-w-0 flex-1">
+<p class="text-[13px] leading-[1.5] text-[#22332E] font-medium">广府古城晨练图鉴：六百人同打一套拳</p>
+<p class="text-[10px] text-[#9AA9A2] leading-relaxed mt-1.5 line-clamp-2">每周六清晨，城墙根下准时开课，零基础也能跟完一式。</p>
+<div class="flex items-center gap-2 mt-2 text-[9px] text-[#A9B6B0]">
+<span>非遗活动</span><span class="w-0.5 h-0.5 rounded-full bg-[#C9D4CD]"></span><span>昨天</span>
+</div>
+</div>
+</a>
+<a class="flex gap-3 bg-white rounded-[20px] border border-[#EDF3EC] p-3" href="activity-detail.html?id=piying-theater">
+<div class="relative w-[84px] h-[76px] rounded-2xl overflow-hidden bg-[#EAF1E7] shrink-0">
+<img alt="Shadow puppet performance for school children" class="absolute inset-0 w-full h-full object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-11-24/9ea1f9b3fea941e6975c88a9f6e6ab77.jpg"/>
+<span class="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-white/85 text-[8px] text-[#3C8B79]">进校园</span>
+</div>
+<div class="min-w-0 flex-1">
+<p class="text-[13px] leading-[1.5] text-[#22332E] font-medium">皮影戏进校园：把《火焰山》搬进教室</p>
+<p class="text-[10px] text-[#9AA9A2] leading-relaxed mt-1.5 line-clamp-2">肥乡区 12 所小学开设皮影社团，孩子们自己刻影人、搭影窗。</p>
+<div class="flex items-center gap-2 mt-2 text-[9px] text-[#A9B6B0]">
+<span>邯郸日报</span><span class="w-0.5 h-0.5 rounded-full bg-[#C9D4CD]"></span><span>11 月 21 日</span>
+</div>
+</div>
+</a>
+</div>
+<div class="px-5 mt-7 mb-6">
+<div class="rounded-[20px] border border-dashed border-[#CFDFD4] bg-[#F3F8F1] p-4 text-center">
+<p class="serif text-[12px] text-[#5E7269]">线上看非遗，线下赴一场约</p>
+<div class="mt-2.5 flex items-center justify-center gap-4 text-[11px] text-[#3C8B79]">
+<a class="flex items-center gap-1" href="activities.html"><iconify-icon class="text-[13px]" icon="ph:map-pin"></iconify-icon>线下体验</a>
+<span class="w-px h-3 bg-[#D6E3D8]"></span>
+<a class="flex items-center gap-1" href="about.html"><iconify-icon class="text-[13px]" icon="ph:info"></iconify-icon>小程序介绍</a>
+</div>
+</div>
+</div>
+</main>
+<!-- 底部导航 -->
+<nav class="shrink-0 bg-white border-t border-[#E8F0E8] px-2 pt-2 pb-3">
+<div class="flex items-end justify-between">
+<a class="flex-1 flex flex-col items-center gap-1 py-0.5" href="home.html">
+<span class="w-10 h-7 rounded-full bg-[#EAF3EE] flex items-center justify-center"><iconify-icon class="text-[20px] text-[#2A6A5C]" icon="ph:house"></iconify-icon></span>
+<span class="text-[10px] text-[#2A6A5C] font-medium">首页</span>
+</a>
+<a class="flex-1 flex flex-col items-center gap-1 py-0.5" href="encyclopedia.html">
+<span class="w-10 h-7 rounded-full flex items-center justify-center"><iconify-icon class="text-[20px] text-[#9AA9A2]" icon="ph:book-open-text"></iconify-icon></span>
+<span class="text-[10px] text-[#9AA9A2]">非遗百科</span>
+</a>
+<a class="flex-1 flex flex-col items-center gap-1 py-0.5" href="inheritors.html">
+<span class="w-10 h-7 rounded-full flex items-center justify-center"><iconify-icon class="text-[20px] text-[#9AA9A2]" icon="ph:users-three"></iconify-icon></span>
+<span class="text-[10px] text-[#9AA9A2]">传承人</span>
+</a>
+<a class="flex-1 flex flex-col items-center gap-1 py-0.5" href="activities.html">
+<span class="w-10 h-7 rounded-full flex items-center justify-center"><iconify-icon class="text-[20px] text-[#9AA9A2]" icon="ph:calendar-dots"></iconify-icon></span>
+<span class="text-[10px] text-[#9AA9A2]">非遗活动</span>
+</a>
+<a class="flex-1 flex flex-col items-center gap-1 py-0.5" href="profile.html">
+<span class="w-10 h-7 rounded-full flex items-center justify-center"><iconify-icon class="text-[20px] text-[#9AA9A2]" icon="ph:user-circle"></iconify-icon></span>
+<span class="text-[10px] text-[#9AA9A2]">我的</span>
+</a>
+</div>
+</nav>
+</div>
+<script>
+    // 轮播
+    var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+    var dots = Array.prototype.slice.call(document.querySelectorAll('.dot'));
+    var current = 0;
+    var timer = null;
+
+    function show(index) {
+      current = (index + slides.length) % slides.length;
+      slides.forEach(function (slide, i) {
+        var active = i === current;
+        slide.classList.toggle('opacity-0', !active);
+        slide.classList.toggle('pointer-events-none', !active);
+      });
+      dots.forEach(function (dot, i) {
+        var active = i === current;
+        dot.classList.toggle('w-5', active);
+        dot.classList.toggle('w-1.5', !active);
+        dot.classList.toggle('bg-white', active);
+        dot.classList.toggle('bg-white/45', !active);
+      });
+    }
+
+    function startAuto() {
+      if (timer) clearInterval(timer);
+      timer = setInterval(function () { show(current + 1); }, 4200);
+    }
+
+    dots.forEach(function (dot, i) {
+      dot.addEventListener('click', function () {
+        show(i);
+        startAuto();
+      });
+    });
+    startAuto();
+
+    // 搜索
+    var input = document.getElementById('searchInput');
+    var panel = document.getElementById('searchPanel');
+    var items = Array.prototype.slice.call(document.querySelectorAll('.search-item'));
+    var emptyTip = document.getElementById('searchEmpty');
+
+    function filterList() {
+      var q = input.value.trim().toLowerCase();
+      var hits = 0;
+      items.forEach(function (el) {
+        var text = (el.dataset.k + ' ' + el.textContent).toLowerCase();
+        var hit = !q || text.indexOf(q) !== -1;
+        el.style.display = hit ? 'flex' : 'none';
+        if (hit) hits += 1;
+      });
+      emptyTip.classList.toggle('hidden', hits !== 0);
+    }
+
+    input.addEventListener('focus', function () {
+      panel.classList.remove('hidden');
+      filterList();
+    });
+    input.addEventListener('input', filterList);
+    document.addEventListener('click', function (event) {
+      if (!event.target.closest('#searchPanel') && event.target !== input && !input.contains(event.target)) {
+        panel.classList.add('hidden');
+      }
+    });
+  </script>
+</body>
+</html>

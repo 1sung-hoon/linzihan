@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+
+<html class="w-full h-full overflow-hidden" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>活动详情 · 邯郸非遗</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.js"></script>
+<style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .serif {
+      font-family: "Songti SC", "Noto Serif SC", "STSong", Georgia, "Times New Roman", serif;
+    }
+  </style>
+</head>
+<body class="w-full h-full m-0 overflow-hidden flex items-center justify-center bg-[#DCE8DE]">
+<div class="w-full h-full max-w-[393px] max-h-[852px] bg-[#F8FAF4] flex flex-col overflow-hidden relative shadow-[0_24px_60px_rgba(34,58,48,0.18)]">
+<main class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden" id="eventRoot">
+<div class="h-full flex items-center justify-center">
+<p class="text-[11px] text-[#9AA9A2]">正在加载活动详情…</p>
+</div>
+</main>
+<div class="shrink-0 bg-white border-t border-[#E8F0E8] px-4 py-2.5 flex items-center gap-2">
+<button class="flex flex-col items-center justify-center gap-0.5 w-12 shrink-0" id="favBtn">
+<iconify-icon class="text-[19px] text-[#8B9A93]" icon="ph:heart" id="favIcon"></iconify-icon>
+<span class="text-[9px] text-[#9AA9A2]" id="favText">收藏</span>
+</button>
+<button class="flex-1 h-11 rounded-full bg-[#2A6A5C] text-white text-[13px] flex items-center justify-center gap-1.5" id="signBtn">
+        立即报名
+        <iconify-icon class="text-[15px]" icon="ph:arrow-right"></iconify-icon>
+</button>
+</div>
+<!-- 报名弹层 -->
+<div class="hidden absolute inset-0 z-50 bg-[#22332E]/45 items-center justify-center px-6" id="signModal">
+<div class="w-full bg-white rounded-[26px] p-5">
+<div id="formView">
+<div class="flex items-center justify-between">
+<p class="serif text-[17px] font-semibold text-[#22332E]">活动报名</p>
+<button class="w-8 h-8 rounded-full bg-[#F4F8F1] flex items-center justify-center" id="closeSign">
+<iconify-icon class="text-[14px] text-[#7C8B84]" icon="ph:x"></iconify-icon>
+</button>
+</div>
+<p class="text-[10px] text-[#9AA9A2] mt-1" id="modalEventName">磁州窑手作体验日</p>
+<label class="block mt-4 text-[11px] text-[#5E7269]">姓名</label>
+<input class="mt-1.5 w-full rounded-xl border border-[#E2EDE1] bg-[#F8FAF4] px-3 py-2.5 text-[13px] text-[#22332E] placeholder:text-[#B9C6BF] outline-none focus:border-[#9CC5B4]" id="nameInput" placeholder="请填写真实姓名" type="text"/>
+<label class="block mt-3 text-[11px] text-[#5E7269]">手机号</label>
+<input class="mt-1.5 w-full rounded-xl border border-[#E2EDE1] bg-[#F8FAF4] px-3 py-2.5 text-[13px] text-[#22332E] placeholder:text-[#B9C6BF] outline-none focus:border-[#9CC5B4]" id="phoneInput" maxlength="11" placeholder="用于接收活动通知" type="tel"/>
+<p class="hidden text-[10px] text-[#C97A50] mt-2" id="formTip">请填写姓名和 11 位手机号</p>
+<div class="mt-3.5 flex items-center justify-between rounded-xl bg-[#F6F9F3] px-3 py-2.5">
+<span class="text-[11px] text-[#5E7269]">参与人数</span>
+<div class="flex items-center gap-3">
+<button class="w-6 h-6 rounded-full bg-white border border-[#E2EDE1] text-[#5E7269] text-[13px] leading-none" id="minusBtn">-</button>
+<span class="text-[13px] text-[#22332E] w-4 text-center" id="countText">1</span>
+<button class="w-6 h-6 rounded-full bg-white border border-[#E2EDE1] text-[#5E7269] text-[13px] leading-none" id="plusBtn">+</button>
+</div>
+</div>
+<button class="mt-4 w-full h-11 rounded-full bg-[#2A6A5C] text-white text-[13px]" id="submitSign">确认报名</button>
+<p class="text-[9px] text-[#B9C6BF] text-center mt-2">报名即表示同意活动须知</p>
+</div>
+<div class="hidden text-center py-2" id="successView">
+<div class="mx-auto w-16 h-16 rounded-full bg-[#EAF3EE] flex items-center justify-center">
+<iconify-icon class="text-[34px] text-[#2A6A5C]" icon="ph:check-circle"></iconify-icon>
+</div>
+<p class="serif text-[18px] font-semibold text-[#22332E] mt-3">报名成功</p>
+<p class="text-[10px] text-[#8B9A93] mt-1.5">凭证号 <span class="text-[#2A6A5C]" id="ticketNo">HD2601</span></p>
+<div class="mt-4 rounded-2xl bg-[#F6F9F3] border border-dashed border-[#DCE8DD] p-3.5 text-left">
+<p class="text-[12px] text-[#22332E]" id="successEvent">磁州窑手作体验日</p>
+<p class="text-[10px] text-[#7C8B84] mt-1.5 leading-relaxed" id="successMeta">11 月 29 日 09:30 · 峰峰矿区陶艺工坊</p>
+<p class="text-[10px] text-[#7C8B84] mt-1">参与人 <span id="successName">青禾</span></p>
+</div>
+<button class="mt-4 w-full h-11 rounded-full bg-[#2A6A5C] text-white text-[13px]" id="doneSign">完成</button>
+</div>
+</div>
+</div>
+<div class="hidden absolute bottom-24 left-1/2 -translate-x-1/2 z-[60] px-4 py-2 rounded-full bg-[#22332E]/90 text-white text-[11px] whitespace-nowrap" id="toast"></div>
+</div>
+<script>
+    var EVENTS = {
+      'cizhou-workshop': {
+        name: '磁州窑手作体验日',
+        type: '手工体验',
+        date: '11 月 29 日',
+        weekday: '周日',
+        time: '09:30 - 16:00',
+        place: '峰峰矿区 · 磁州窑艺术街区陶艺工坊',
+        price: '¥68（含材料与烧制）',
+        quota: '限 20 人 · 余 6 位',
+        alt: 'Participants painting white-ground black-flower patterns on ceramic cups',
+        intro: [
+          '这不是一堂隔着玻璃看的课。你会坐在拉坯机前，手上沾满泥，跟着工坊的老师从揉泥开始，做一只属于自己的杯子。',
+          '下午的重头戏是「白地黑花」——用含铁的颜料，在施好化妆土的坯体上画出缠枝、牡丹或一句你想写的话。画坏了也没关系，刮掉重来，磁州窑的匠人也是这样练出来的。',
+          '作品会在统一上釉后入窑烧制，七天后可取。烧成后的颜色会比画的时候更深一点，这正是磁州窑的脾气。'
+        ],
+        schedule: [
+          { t: '09:30', d: '集合，参观老窑址与传习所，认识磁州窑的胎与釉' },
+          { t: '10:30', d: '拉坯与修坯：亲手做一只杯或小罐' },
+          { t: '13:30', d: '白地黑花绘制，老师逐一点评用笔' },
+          { t: '15:30', d: '上釉、编号、装窑，领取烧成凭证' }
+        ],
+        audience: ['零基础可参加', '建议 8 岁以上', '亲子需成人陪同'],
+        tips: ['建议穿深色耐脏衣物，工坊提供围裙', '作品需 7 天后烧成，可自取或到付邮寄', '如需取消请提前 24 小时，材料费全额退还'],
+        host: '磁州窑传习所 · 刘立忠工坊',
+        project: { id: 'cizhou', name: '磁州窑烧制技艺' },
+        inheritor: { id: 'liu-lizhong', name: '刘立忠', role: '国家级代表性传承人' }
+      },
+      'taiji-morning': {
+        name: '广府古城太极晨课',
+        type: '展演 · 体验',
+        date: '12 月 6 日',
+        weekday: '周日',
+        time: '06:30 - 08:00',
+        place: '永年区 · 广府古城城墙广场',
+        price: '免费',
+        quota: '限 100 人 · 余 38 位',
+        alt: 'Morning taiji group practice under the ancient city wall of Guangfu',
+        intro: [
+          '冬天的广府古城，六点半还没有完全亮。城墙根下已经有人站好了，穿棉袄的、背双肩包的，还有举着手机拍日出的游客。',
+          '这是每周一次的公益晨课。前二十分钟站桩热身，然后拆解 85 式里的三个动作，最后所有人一起完整走一遍。教拳的老师来自广府本地，讲动作也讲为什么要这样动。',
+          '不需要基础，也不需要穿道服。跟着站完八十分钟，你会知道「慢」原来是件挺费劲的事。'
+        ],
+        schedule: [
+          { t: '06:15', d: '城墙下集合，领取暖手贴与简易拳谱' },
+          { t: '06:30', d: '站桩与关节活动，找回重心' },
+          { t: '06:50', d: '85 式分解教学：起势、揽雀尾、单鞭' },
+          { t: '07:40', d: '集体完整演练，收势后自由交流' }
+        ],
+        audience: ['零基础可参加', '不限年龄', '欢迎游客临时加入'],
+        tips: ['建议穿宽松衣物与平底鞋', '冬季清晨气温低，注意保暖', '雨雪天改至护城河边的连廊下'],
+        host: '广府古城太极协会',
+        project: { id: 'taiji', name: '永年杨氏太极拳' },
+        inheritor: { id: 'yang-zhenhe', name: '杨振河', role: '国家级代表性传承人' }
+      },
+      'piying-theater': {
+        name: '冀南皮影戏周末剧场',
+        type: '展演',
+        date: '12 月 12 日',
+        weekday: '周六',
+        time: '15:00 - 16:00',
+        place: '邯郸市群众艺术馆 二层小剧场',
+        price: '免费（需预约）',
+        quota: '限 120 人 · 余 45 位',
+        alt: 'Shadow puppet show performed behind a lit white screen',
+        intro: [
+          '周末剧场每场只演四十分钟，剧目是《火焰山》。孙悟空、铁扇公主、牛魔王，全由一位签手操纵，锣鼓也是他一个人。',
+          '演出结束后会留二十分钟的后台时间：掀开幕布，看看影人怎么刻、签子怎么绑、灯怎么打。孩子可以上手试操一个影人。',
+          '如果你小时候在庙会上看过皮影，这里的腔调会让你想起某个夏天的晚上。'
+        ],
+        schedule: [
+          { t: '14:40', d: '检票入场，前厅展出影人与刻刀' },
+          { t: '15:00', d: '《火焰山》完整演出，约 35 分钟' },
+          { t: '15:40', d: '后台开放，学习操签与简单锣鼓点' },
+          { t: '16:00', d: '演出结束，可与传承人交流' }
+        ],
+        audience: ['5 岁以上', '亲子友好', '皮影爱好者'],
+        tips: ['请提前 20 分钟入场', '剧场内请勿饮食，手机调至静音', '后台体验请听从工作人员安排'],
+        host: '邯郸市群众艺术馆 · 冀南皮影传习社',
+        project: { id: 'piying', name: '冀南皮影戏' },
+        inheritor: { id: 'han-yuming', name: '韩玉明', role: '省级代表性传承人' }
+      },
+      'pingdiao-show': {
+        name: '武安平调落子惠民演出',
+        type: '展演',
+        date: '12 月 20 日',
+        weekday: '周日',
+        time: '19:30 - 21:00',
+        place: '武安剧场 · 中兴路 12 号',
+        price: '¥20 起',
+        quota: '余 126 张',
+        alt: 'Pingdiao opera performance with traditional costumes on stage',
+        intro: [
+          '一场演出听两个剧种：上半场平调《端花》，下半场落子《借髢髢》。平调高亢，落子轻快，中间不换台，只换气口。',
+          '这是剧团的惠民场，票价压得很低。台下多半是本地老戏迷，也有带着孩子来的年轻父母。',
+          '如果你从没听过平调，建议从《端花》看起：故事简单，唱腔好听，二姐的泼辣劲儿一开口就能懂。'
+        ],
+        schedule: [
+          { t: '19:00', d: '凭电子票入场，前厅可看戏服与头面' },
+          { t: '19:30', d: '平调《端花》' },
+          { t: '20:15', d: '落子《借髢髢》' },
+          { t: '21:00', d: '谢幕，演员与观众合影' }
+        ],
+        audience: ['戏曲爱好者', '本地市民', '建议 8 岁以上'],
+        tips: ['1.2 米以下儿童谢绝入场', '凭电子票二维码入场，请对号入座', '演出中请勿摄影摄像'],
+        host: '武安市平调落子剧团',
+        project: { id: 'pingdiao', name: '武安平调落子' },
+        inheritor: { id: 'guo-lanfang', name: '郭兰芳', role: '省级代表性传承人' }
+      },
+      'jianzhi-newyear': {
+        name: '剪纸迎新春工作坊',
+        type: '手工体验',
+        date: '1 月 16 日',
+        weekday: '周六',
+        time: '14:00 - 16:30',
+        place: '丛台区文化馆 三楼传习室',
+        price: '¥30 材料费',
+        quota: '限 30 人 · 余 12 位',
+        alt: 'Red paper cuttings and scissors on a workshop table',
+        intro: [
+          '过年前剪一张窗花，是很多邯郸人家的老习惯。这次我们把它做成一场工作坊：从折纸、运剪，到剪出丛台的屋檐。',
+          '张秀兰老师会带着大家剪《丛台春晓》：一张红纸，三折两剪，城台的轮廓就出来了。手不稳也没关系，剪坏了再拿一张。',
+          '结束前，每人可以把作品装进随材料附赠的相框，带回家贴在窗上或送给长辈。'
+        ],
+        schedule: [
+          { t: '13:50', d: '签到领取材料包（红纸、刻刀、相框）' },
+          { t: '14:00', d: '剪纸基础：折法、运剪与阴阳刻' },
+          { t: '14:40', d: '跟剪《丛台春晓》，老师逐个调整' },
+          { t: '16:00', d: '装框、合影，带走自己的窗花' }
+        ],
+        audience: ['零基础可参加', '建议 10 岁以上', '亲子可共同完成'],
+        tips: ['剪刀与刻刀由主办方提供，请勿自带', '红纸会掉色，建议穿浅色衣物者使用围裙', '作品可现场装框，不额外收费'],
+        host: '丛台区文化馆 · 张秀兰剪纸工作室',
+        project: { id: 'jianzhi', name: '邯郸剪纸' },
+        inheritor: { id: 'zhang-xiulan', name: '张秀兰', role: '市级代表性传承人' }
+      },
+      'nvwa-festival': {
+        name: '娲皇宫三月十五庙会',
+        type: '民俗',
+        date: '2027 年 4 月',
+        weekday: '农历三月十五',
+        time: '全天（主要仪式 08:00 - 15:00）',
+        place: '涉县 · 娲皇宫景区',
+        price: '景区门票 ¥70',
+        quota: '不限人数',
+        alt: 'Pilgrims gathering at the Nvwa Palace temple fair on a mountain',
+        intro: [
+          '这是邯郸一年里最盛大的民间集会之一。天没亮，山脚下就有香社在集合，旗子、供桌、锣鼓，一路排到石阶上。',
+          '上午是摆社与公祭，各社依次上山；午后跑社开始，青壮年抬着神轿绕场奔跑，鼓点密得像下雨。',
+          '庙会不只属于信仰。山道两边是卖面食、布老虎和山楂串的摊子，孩子们挤在套圈的摊前，一待就是一下午。'
+        ],
+        schedule: [
+          { t: '06:00', d: '香社在山脚集合，整理供品与旗幡' },
+          { t: '08:00', d: '摆社：各社依次陈列供品、奏乐' },
+          { t: '10:00', d: '公祭仪式，诵读祭文' },
+          { t: '13:00', d: '跑社巡游，庙会进入高潮' },
+          { t: '全天', d: '民间集市、面食与手作摊位开放' }
+        ],
+        audience: ['民俗文化爱好者', '摄影爱好者', '家庭出行'],
+        tips: ['山路台阶较多，建议穿防滑鞋', '庙会期间人流密集，请看管好随身物品', '景区内禁止明火，香烛请在指定区域使用'],
+        host: '涉县娲皇宫景区 · 女娲文化研究会',
+        project: { id: 'nvwa', name: '女娲祭典' },
+        inheritor: null
+      }
+    };
+
+    var root = document.getElementById('eventRoot');
+    var favBtn = document.getElementById('favBtn');
+    var favIcon = document.getElementById('favIcon');
+    var favText = document.getElementById('favText');
+    var signBtn = document.getElementById('signBtn');
+    var modal = document.getElementById('signModal');
+    var formView = document.getElementById('formView');
+    var successView = document.getElementById('successView');
+    var toast = document.getElementById('toast');
+    var toastTimer = null;
+    var liked = false;
+    var signed = false;
+    var count = 1;
+    var current = null;
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toast.classList.add('hidden'); }, 1900);
+    }
+
+    function getParam(name) {
+      return new URLSearchParams(window.location.search).get(name) || '';
+    }
+
+    function updateCount() {
+      document.getElementById('countText').textContent = count;
+    }
+
+    function renderEvent(id) {
+      var e = EVENTS[id] || EVENTS['cizhou-workshop'];
+      current = e;
+      signed = false;
+      document.title = e.name + ' · 邯郸非遗活动';
+      document.getElementById('modalEventName').textContent = e.name;
+      document.getElementById('successEvent').textContent = e.name;
+      document.getElementById('successMeta').textContent = e.date + ' ' + e.weekday + ' ' + e.time + ' · ' + e.place;
+      signBtn.innerHTML = '立即报名 <iconify-icon icon="ph:arrow-right" class="text-[15px]"></iconify-icon>';
+      signBtn.className = 'flex-1 h-11 rounded-full bg-[#2A6A5C] text-white text-[13px] flex items-center justify-center gap-1.5';
+
+      var intro = e.intro.map(function (p) {
+        return '<p class="text-[11.5px] text-[#6B7C74] leading-[2] mt-3">' + p + '</p>';
+      }).join('');
+
+      var schedule = e.schedule.map(function (s) {
+        return '<div class="flex gap-3">' +
+          '<div class="w-11 shrink-0 text-right"><span class="serif text-[11.5px] text-[#2A6A5C]">' + s.t + '</span></div>' +
+          '<div class="relative pl-4 pb-4 border-l border-[#E2EDE1]">' +
+          '<span class="absolute -left-[3.5px] top-1.5 w-1.5 h-1.5 rounded-full bg-[#3C8B79]"></span>' +
+          '<p class="text-[11px] text-[#5E7269] leading-[1.7]">' + s.d + '</p></div></div>';
+      }).join('');
+
+      var audience = e.audience.map(function (a) {
+        return '<span class="px-2.5 py-1 rounded-full bg-[#EAF3EE] text-[10px] text-[#2A6A5C]">' + a + '</span>';
+      }).join('');
+
+      var tips = e.tips.map(function (t) {
+        return '<li class="flex gap-2 text-[10.5px] text-[#7C8B84] leading-[1.8]"><span class="text-[#C97A50] mt-0.5">·</span><span>' + t + '</span></li>';
+      }).join('');
+
+      var inheritorBlock = e.inheritor
+        ? '<a href="inheritor-detail.html?id=' + e.inheritor.id + '" class="mt-3 flex items-center gap-3 bg-white rounded-[22px] border border-[#EDF3EC] p-3">' +
+          '<div class="w-11 h-11 rounded-2xl bg-[#F3EFE2] flex items-center justify-center"><iconify-icon icon="ph:user-focus" class="text-[20px] text-[#9A6A3C]"></iconify-icon></div>' +
+          '<div class="min-w-0 flex-1"><p class="serif text-[13.5px] font-semibold text-[#22332E]">' + e.inheritor.name + '</p>' +
+          '<p class="text-[9.5px] text-[#9AA9A2] mt-1">' + e.inheritor.role + ' · 现场指导</p></div>' +
+          '<iconify-icon icon="ph:caret-right" class="text-[13px] text-[#C3CFC8]"></iconify-icon></a>'
+        : '<div class="mt-3 bg-white rounded-[22px] border border-dashed border-[#DCE8DD] p-4">' +
+          '<p class="text-[10.5px] text-[#7C8B84] leading-relaxed">该活动由当地香社与景区共同组织，暂无固定传承人对接。</p></div>';
+
+      root.innerHTML =
+        '<section class="relative h-[248px] bg-[#2E6E5E] overflow-hidden">' +
+          '<img src="/agent-py/static/source/images/placeholder.svg" alt="' + e.alt + '" class="absolute inset-0 w-full h-full object-cover" />' +
+          '<div class="absolute inset-0 bg-gradient-to-t from-[#17322B] via-[#17322B]/35 to-[#17322B]/10"></div>' +
+          '<div class="absolute top-0 inset-x-0 px-4 pt-4 flex items-center justify-between">' +
+            '<a href="activities.html" class="w-9 h-9 rounded-full bg-white/20 backdrop-blur flex items-center justify-center"><iconify-icon icon="ph:arrow-left" class="text-[16px] text-white"></iconify-icon></a>' +
+            '<span class="px-2.5 py-1 rounded-full bg-white/20 backdrop-blur text-[9px] text-white">' + e.type + '</span>' +
+          '</div>' +
+        '</section>' +
+
+        '<section class="px-5 -mt-8 relative z-10">' +
+          '<div class="bg-white rounded-[24px] border border-[#EDF3EC] p-4 shadow-[0_10px_28px_rgba(42,106,92,0.08)]">' +
+            '<h1 class="serif text-[21px] font-semibold text-[#22332E] leading-snug">' + e.name + '</h1>' +
+            '<div class="mt-3 space-y-2">' +
+              '<p class="flex items-center gap-2 text-[11px] text-[#5E7269]"><iconify-icon icon="ph:calendar-blank" class="text-[14px] text-[#3C8B79]"></iconify-icon>' + e.date + ' ' + e.weekday + '</p>' +
+              '<p class="flex items-center gap-2 text-[11px] text-[#5E7269]"><iconify-icon icon="ph:clock" class="text-[14px] text-[#3C8B79]"></iconify-icon>' + e.time + '</p>' +
+              '<p class="flex items-start gap-2 text-[11px] text-[#5E7269] leading-relaxed"><iconify-icon icon="ph:map-pin" class="text-[14px] text-[#3C8B79] mt-0.5 shrink-0"></iconify-icon>' + e.place + '</p>' +
+            '</div>' +
+            '<div class="mt-3 pt-3 border-t border-[#F1F5EE] flex items-center justify-between">' +
+              '<span class="text-[13px] text-[#C97A50] font-medium">' + e.price + '</span>' +
+              '<span class="text-[10px] text-[#9AA9A2]">' + e.quota + '</span>' +
+            '</div>' +
+          '</div>' +
+        '</section>' +
+
+        '<section class="px-5 mt-5">' +
+          '<div class="flex items-center gap-2"><span class="w-1 h-3.5 rounded-full bg-[#3C8B79]"></span><h2 class="serif text-[16px] font-semibold text-[#22332E]">活动介绍</h2></div>' +
+          intro +
+        '</section>' +
+
+        '<section class="px-5 mt-6">' +
+          '<div class="flex items-center gap-2"><span class="w-1 h-3.5 rounded-full bg-[#C97A50]"></span><h2 class="serif text-[16px] font-semibold text-[#22332E]">活动流程</h2></div>' +
+          '<div class="mt-3">' + schedule + '</div>' +
+        '</section>' +
+
+        '<section class="px-5 mt-4">' +
+          '<h2 class="serif text-[16px] font-semibold text-[#22332E]">适合谁</h2>' +
+          '<div class="mt-2.5 flex flex-wrap gap-2">' + audience + '</div>' +
+        '</section>' +
+
+        '<section class="px-5 mt-6">' +
+          '<div class="rounded-[22px] bg-[#FBF7EE] border border-[#F1E7D4] p-4">' +
+            '<div class="flex items-center gap-2"><iconify-icon icon="ph:info" class="text-[15px] text-[#9A6A3C]"></iconify-icon><p class="text-[12px] font-medium text-[#6B4A22]">参加前请留意</p></div>' +
+            '<ul class="mt-2 space-y-1.5">' + tips + '</ul>' +
+          '</div>' +
+        '</section>' +
+
+        '<section class="px-5 mt-6">' +
+          '<h2 class="serif text-[16px] font-semibold text-[#22332E]">活动地点</h2>' +
+          '<div class="mt-3 rounded-[22px] overflow-hidden border border-[#EDF3EC] bg-white">' +
+            '<div class="relative h-[132px] bg-[#E8F0E8]">' +
+              '<div class="absolute inset-0 opacity-70 bg-[radial-gradient(circle_at_30%_40%,#D7E9DC_0%,transparent_55%),radial-gradient(circle_at_75%_65%,#E9E1CC_0%,transparent_50%)]"></div>' +
+              '<div class="absolute inset-0 flex flex-col items-center justify-center">' +
+                '<span class="w-9 h-9 rounded-full bg-[#2A6A5C] flex items-center justify-center shadow-lg"><iconify-icon icon="ph:map-pin" class="text-[17px] text-white"></iconify-icon></span>' +
+                '<span class="mt-2 px-2 py-1 rounded-full bg-white/90 text-[9px] text-[#2A6A5C]">' + e.place.split('·')[0].trim() + '</span>' +
+              '</div>' +
+              '<span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-white/80 text-[8px] text-[#A9B6B0]">示意图，非真实地图</span>' +
+            '</div>' +
+            '<div class="p-3.5">' +
+              '<p class="text-[11.5px] text-[#2C3D37]">' + e.place + '</p>' +
+              '<p class="text-[10px] text-[#9AA9A2] mt-1.5">主办：' + e.host + '</p>' +
+            '</div>' +
+          '</div>' +
+        '</section>' +
+
+        '<section class="px-5 mt-6">' +
+          '<div class="flex items-center justify-between"><h2 class="serif text-[16px] font-semibold text-[#22332E]">相关传承人</h2>' +
+          '<a href="inheritors.html" class="text-[10px] text-[#3C8B79]">全部匠人</a></div>' + inheritorBlock +
+        '</section>' +
+
+        '<section class="px-5 mt-5">' +
+          '<a href="project-detail.html?id=' + e.project.id + '" class="flex items-center gap-3 bg-white rounded-[22px] border border-[#EDF3EC] p-3.5">' +
+            '<div class="w-10 h-10 rounded-xl bg-[#EAF3EE] flex items-center justify-center"><iconify-icon icon="ph:book-open-text" class="text-[18px] text-[#3C8B79]"></iconify-icon></div>' +
+            '<div class="min-w-0 flex-1"><p class="text-[12.5px] text-[#22332E]">' + e.project.name + '</p>' +
+            '<p class="text-[9.5px] text-[#9AA9A2] mt-1">活动背后的非遗项目，先读一遍再来</p></div>' +
+            '<iconify-icon icon="ph:caret-right" class="text-[13px] text-[#C3CFC8]"></iconify-icon>' +
+          '</a>' +
+        '</section>' +
+
+        '<div class="h-6"></div>';
+    }
+
+    favBtn.addEventListener('click', function () {
+      liked = !liked;
+      favIcon.setAttribute('icon', liked ? 'ph:heart-fill' : 'ph:heart');
+      favIcon.className = liked ? 'text-[19px] text-[#C97A50]' : 'text-[19px] text-[#8B9A93]';
+      favText.textContent = liked ? '已收藏' : '收藏';
+      favText.className = liked ? 'text-[9px] text-[#C97A50]' : 'text-[9px] text-[#9AA9A2]';
+      showToast(liked ? '活动已收藏，别错过时间' : '已取消收藏');
+    });
+
+    function openSign() {
+      if (signed) {
+        showToast('你已报名，可在「我的预约」查看凭证');
+        return;
+      }
+      formView.classList.remove('hidden');
+      successView.classList.add('hidden');
+      document.getElementById('formTip').classList.add('hidden');
+      count = 1;
+      updateCount();
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+    function closeSign() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    signBtn.addEventListener('click', openSign);
+    document.getElementById('closeSign').addEventListener('click', closeSign);
+    modal.addEventListener('click', function (event) {
+      if (event.target === modal) closeSign();
+    });
+    document.getElementById('minusBtn').addEventListener('click', function () {
+      count = Math.max(1, count - 1);
+      updateCount();
+    });
+    document.getElementById('plusBtn').addEventListener('click', function () {
+      count = Math.min(5, count + 1);
+      updateCount();
+    });
+
+    document.getElementById('submitSign').addEventListener('click', function () {
+      var name = document.getElementById('nameInput').value.trim();
+      var phone = document.getElementById('phoneInput').value.trim();
+      var tip = document.getElementById('formTip');
+      if (!name || !/^1\d{10}$/.test(phone)) {
+        tip.classList.remove('hidden');
+        return;
+      }
+      tip.classList.add('hidden');
+      signed = true;
+      document.getElementById('ticketNo').textContent = 'HD' + (1000 + Math.floor(Math.random() * 9000));
+      document.getElementById('successName').textContent = name + ' · ' + count + ' 人';
+      formView.classList.add('hidden');
+      successView.classList.remove('hidden');
+      signBtn.innerHTML = '<iconify-icon icon="ph:check-circle" class="text-[16px]"></iconify-icon>已报名，查看凭证';
+      signBtn.className = 'flex-1 h-11 rounded-full bg-[#EAF3EE] text-[#2A6A5C] text-[13px] flex items-center justify-center gap-1.5';
+    });
+
+    document.getElementById('doneSign').addEventListener('click', function () {
+      closeSign();
+      showToast('报名成功，活动前一天会短信提醒你');
+    });
+
+    renderEvent(getParam('id'));
+  </script>
+</body>
+</html>
